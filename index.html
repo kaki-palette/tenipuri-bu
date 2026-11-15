@@ -2224,18 +2224,8 @@
           <div class="pastel-title-jan">1月</div>
           <ul class="cal-dot-items">
             <li>
-              <a class="cal-dot-link" href="https://tenipuri.jp/news/goods/19239.html" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>ぽわぬい</span>
-              </a>
-            </li>
-            <li>
               <a class="cal-dot-link" href="https://event.bandainamco-am.co.jp/namja/tenipurimaturi/" target="_blank" rel="noopener noreferrer">
                 <span class="dot-symbol">●</span> <span>ナンジャ青学祭り</span>
-              </a>
-            </li>
-            <li>
-              <a class="cal-dot-link" href="https://charahiroba.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>ちょびぬいぷち<br><span class="cal-sub-text">ー四天宝寺ー</span></span>
               </a>
             </li>
           </ul>
@@ -2246,7 +2236,7 @@
           <div class="pastel-title-feb">2月</div>
           <ul class="cal-dot-items">
             <li>
-              <a class="cal-dot-link" href="https://store.fila.jp/" target="_blank" rel="noopener noreferrer">
+              <a class="cal-dot-link" href="https://www.fila.jp/contents/feature/fila_tenipuri.html" target="_blank" rel="noopener noreferrer">
                 <span class="dot-symbol">●</span> <span>FILAスニーカー</span>
               </a>
             </li>
@@ -2256,13 +2246,8 @@
               </a>
             </li>
             <li>
-              <a class="cal-dot-link" href="https://tenipuri.jp/news/goods/19041.html" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>いるすた②</span>
-              </a>
-            </li>
-            <li>
-              <a class="cal-dot-link" href="https://charahiroba.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>ちょびぬいぷち<br><span class="cal-sub-text">ー比嘉ー</span></span>
+              <a class="cal-dot-link" href="https://www.megahobby.jp/" target="_blank" rel="noopener noreferrer">
+                <span class="dot-symbol">●</span> <span>いるすた vol.2</span>
               </a>
             </li>
           </ul>
@@ -2273,8 +2258,8 @@
           <div class="pastel-title-mar">3月</div>
           <ul class="cal-dot-items">
             <li>
-              <a class="cal-dot-link" href="https://charahiroba.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>ちょびぬいぷち<br><span class="cal-sub-text">ーU-17ー</span></span>
+              <a class="cal-dot-link" href="https://tenipuri.jp/u17/selection-match/" target="_blank" rel="noopener noreferrer">
+                <span class="dot-symbol">●</span> <span>アニメBD&DVD BOX</span>
               </a>
             </li>
           </ul>
@@ -2424,7 +2409,7 @@ const characterBirthdays = [
 const categoryIcons = { anime:'📺', stage:'🎭', goods:'🛍️', event:'🏢' };
 const categoryLabels = { anime:'アニメ', stage:'テニミュ', goods:'グッズ・コラボ', event:'イベント・ライブ' };
 
-const STORAGE_KEY = 'tenipuri_news_v39_cheer_glanz_nov08';
+const STORAGE_KEY = 'tenipuri_news_v41_nov15_verified';
 
 // ===== ニュース日付判定（当日より3日以上前の過去ニュースは自動削除・除外） =====
 function isNewsActive(dateStr) {
@@ -2461,100 +2446,40 @@ function isNewsActive(dateStr) {
 // ===== 直近3日以内の最新ニュース＆今後の予定（すべて個別詳細URL直リンク・10月完全除外） =====
 const defaultNews = [
   {
-    id: 'news-2026-1106-tennimu-tokyo',
-    date: '11/6〜',
+    id: 'news-2026-1115-tennimu-senshuuraku',
+    date: '11/6〜11/15',
     category: 'stage',
     media: 'テニミュ公式',
     icon: '🎭',
-    title: 'テニミュ『新テニスの王子様 The Final Stage』東京凱旋公演 11/6〜11/15開幕！',
-    description: 'シリーズクライマックスの東京凱旋公演がKanadevia Hallにて上演中！大千秋楽を含む全公演ライブ配信・見逃し配信あり。東京ドームシティコラボフードも同時展開！',
+    title: 'テニミュ『新テニスの王子様 The Final Stage』東京凱旋公演 本日11/15大千秋楽！',
+    description: 'シリーズ完結編クライマックス！本日Kanadevia Hallにて大千秋楽！U-NEXT独占ライブ配信＆全国映画館でのライブビューイングも同時開催！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
-    characters: ['越前リョーマ', '越前リョーガ', '手塚国光', '跡部景吾'],
-    sourceUrl: 'https://www.tennimu.com/tennimu2_2026/'
+    characters: ['越前リョーマ', '越前リョーガ', '手塚国光', '跡部景吾', '幸村精市', '遠山金太郎'],
+    sourceUrl: 'https://www.tennimu.com/'
   },
   {
-    id: 'news-2026-1106-feelmee-glanz',
-    date: '11/6〜',
+    id: 'news-2026-1112-valekiss-2027',
+    date: '11/12発表',
     category: 'goods',
     media: 'FEEL MEE',
-    icon: '🎵',
-    title: 'FEEL MEE：TVアニメEDテーマ『GLANZ』（emBLEm=ADLER: 手塚国光・ボルク・Q・P）好評発売中！',
-    description: '『新テニスの王子様 U-17 WORLD CUP SEMIFINAL』エンディングテーマ！手塚国光（CV:置鮎龍太郎）らドイツ代表ユニットによる熱いロックナンバー！CD・配信展開中。',
+    icon: '🍫',
+    title: 'FEEL MEE：2027年「バレンタイン・キッス」歌唱キャラは菊丸英二＆ラルフ・ラインハートに決定！',
+    description: '23年連続カバー企画！青学・菊丸英二の新録とU-17アメリカ代表主将ラルフ・ラインハート（どちらもCV:高橋広樹）の2バージョンが2027年新春ダブルリリース！',
     schoolIds: ['seigaku', 'u17'],
-    characters: ['手塚国光'],
-    sourceUrl: 'http://feelmee.jp/index.php/item/product/1297'
+    characters: ['菊丸英二'],
+    sourceUrl: 'https://tennipri.feelmee.jp/index.php/news/'
   },
   {
-    id: 'news-2026-1106-gratte-collab',
-    date: '11/6〜',
-    category: 'goods',
-    media: 'アニメイトカフェ',
+    id: 'news-2026-1113-tower-records-lounge',
+    date: '11/13発表',
+    category: 'event',
+    media: 'タワーレコード',
     icon: '☕',
-    title: 'アニメイトGratte：「リョーマ＆リョーガ ゆるスタ」コラボ 11/6〜11/29 全国11店舗で開催中！',
-    description: '池袋本店・秋葉原・横浜・名古屋・大阪日本橋など全国11店舗にてコラボラテ・クッキー・アイシングクッキーを展開！アクリルコースター（全7種・550円）の有償特典も！',
-    schoolIds: ['seigaku', 'u17'],
-    characters: ['越前リョーマ', '越前リョーガ'],
-    sourceUrl: 'https://www.animate.co.jp/gratte/51043/'
-  },
-  {
-    id: 'news-2026-1107-aeon-xmas',
-    date: '11/7〜',
-    category: 'goods',
-    media: 'イオン限定',
-    icon: '🎄',
-    title: 'イオン限定：新テニ クリスマス「クッキー缶」（全5校）＆クリアカード付き「チョコインサブレ」発売！',
-    description: '青学・氷帝・立海・比嘉・四天宝寺の5校デザインクッキー缶（各1,430円）＆マルチプレートコレクション復刻クリアカード付きチョコインサブレ（各770円）が全国イオンにて順次発売中！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'higa', 'shitenhoji'],
-    characters: ['越前リョーマ', '跡部景吾', '幸村精市', '木手永四郎', '白石蔵ノ介'],
-    sourceUrl: 'https://tenipuri.jp/news/goods/19631.html'
-  },
-  {
-    id: 'news-2026-1110-round1-jigo',
-    date: '11/10締切',
-    category: 'goods',
-    media: 'ラウンドワン',
-    icon: '🎳',
-    title: 'ラウンドワン コラボ第5弾 事後通販：BIGアクスタ＆フレフレンズグッズ 11/10予約締切間近！',
-    description: 'Anime Store.JPにて事後通販受付中！描き下ろしBIGアクリルスタンド（20名＋4名）、デフォルメ「フレフレンズ」シリーズの缶バッジ・アクスタ・ステッカーなど。',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
-    sourceUrl: 'https://tenipuri.jp/news/news/19033.html'
-  },
-  {
-    id: 'news-2026-1111-anime-ep7',
-    date: '11/11',
-    category: 'anime',
-    media: 'アニメ公式',
-    icon: '📺',
-    title: 'TVアニメ『U-17 決勝メンバー決定戦』第7話 11/11(水)深夜24:00放送！あらすじ先行公開中',
-    description: 'テレ東ほかにて放送！激闘続く選抜マッチ。dアニメストア・U-NEXT等にて最速配信。あらすじ・場面カット公開中！',
-    schoolIds: ['seigaku', 'rikkai', 'u17'],
-    characters: ['越前リョーマ', '幸村精市', '手塚国光'],
-    sourceUrl: 'https://v-storage.jp/anime/tenipuri/242250/'
-  },
-  {
-    id: 'news-2026-1108-chopinui-hyotei',
-    date: '11月2週',
-    category: 'goods',
-    media: 'フリュー',
-    icon: '🧸',
-    title: 'フリュー：プライズマスコット『ちょぴぬいぷち』（氷帝）跡部・忍足・宍戸・鳳 順次登場！',
-    description: '全国アミューズメント施設＆オンラインクレーンゲームに氷帝メンバーの「ちょぴぬいぷち」が登場！約10cmサイズ・ゴムひも付きでバッグにも取り付け可能！',
-    schoolIds: ['hyotei'],
-    characters: ['跡部景吾', '忍足侑士', '宍戸亮', '鳳長太郎'],
-    sourceUrl: 'https://tenipuri.jp/news/16281.html'
-  },
-  {
-    id: 'news-2026-1114-tenipuristo-torinoichi',
-    date: '11/14',
-    category: 'goods',
-    media: 'テニプリスト',
-    icon: '🏪',
-    title: '公式ストア「テニプリスト」：新描き下ろし「酉の市ver.」グッズ 11/14発売！',
-    description: '橘・神尾・伊武・観月・不二裕太・千石・亜久津・壇の8名が「酉の市」姿で登場！アクスタ・キャラバッジ・アクリルお守り等の新作グッズ発売。2,200円毎にプロフィールカードプレゼント！',
-    schoolIds: ['fudomine', 'rudolph', 'yamabuki'],
-    characters: ['橘桔平', '神尾アキラ', '伊武深司', '観月はじめ', '不二裕太', '千石清純', '亜久津仁', '壇太一'],
-    sourceUrl: 'https://tenipuri.jp/news/news/17397.html'
+    title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』12/4〜12/18開催決定！',
+    description: '越前リョーマ・不二周助・幸村精市・遠山金太郎の4名をピックアップしたスペシャルラウンジイベントがタワーレコード渋谷店にて開催！特設ニュース公開中！',
+    schoolIds: ['seigaku', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '不二周助', '幸村精市', '遠山金太郎'],
+    sourceUrl: 'https://towershibuya.jp/news/2026/11/'
   },
   {
     id: 'news-2026-1115-bandainamco-cheer',
@@ -2562,7 +2487,7 @@ const defaultNews = [
     category: 'event',
     media: 'バンダイナムコ',
     icon: '📣',
-    title: 'バンダイナムコ Cross Store：『新テニスの王子様 ～Cheer for the Prince～』11/15〜12/15池袋で開催！',
+    title: 'バンダイナムコ Cross Store：『新テニスの王子様 ～Cheer for the Prince～』本日11/15池袋で開幕！',
     description: '池袋サンシャインシティにてエール（応援）をテーマにした大型コラボイベント！中学生14名＆高校生11名の新規描き下ろしグッズ、応援ミニゲーム、コラボフードを展開！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介', '徳川カズヤ'],
@@ -2574,96 +2499,84 @@ const defaultNews = [
     category: 'event',
     media: '25周年記念',
     icon: '🎉',
-    title: 'テニプリ25周年記念イベント『-Fever- Vol.2』11/21開催！置鮎龍太郎・近藤孝行ら出演！',
-    description: 'esports TOKYO BAY studioにて昼夜2公演開催！手塚役・置鮎龍太郎、大石役・近藤孝行、不二役・甲斐田ゆき、橘役・川原慶久ら豪華声優陣によるトーク＆朗読劇＆ライブ！全席7,500円。',
+    title: 'テニプリ25周年記念イベント『-Fever- Vol.2』11/21開催！会場限定CD物販特典も決定！',
+    description: 'esports TOKYO BAY studioにて昼夜2公演開催！手塚役・置鮎龍太郎、大石役・近藤孝行、不二役・甲斐田ゆきら登壇！会場限定CD購入特典「FEVERトランプ風カード」プレゼント！',
     schoolIds: ['seigaku', 'fudomine', 'yamabuki'],
     characters: ['手塚国光', '大石秀一郎', '不二周助', '河村隆', '橘桔平', '神尾アキラ', '亜久津仁', '壇太一'],
     sourceUrl: 'https://tenipuri25th-event.bitfan.id/'
   },
   {
     id: 'news-2026-1121-animate-fair',
-    date: '11/21予定',
+    date: '11/21〜',
     category: 'event',
     media: 'アニメイト',
     icon: '🎪',
-    title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア 11/21開催！',
-    description: '全国アニメイト＆通販にて対象商品2,200円毎に描き下ろしイラストカード（全11種）プレゼント！新規アクスタ・ステッカー・クリアシート等も多数発売！12/13まで！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介'],
-    sourceUrl: 'https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=112330'
+    title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア 11/21〜12/13開催！',
+    description: '全国アニメイト＆通販にて対象商品2,200円毎に描き下ろしイラストカード（全11種）プレゼント！新規アクスタ・ステッカー・クリアシート等も多数発売！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介', '平等院鳳凰'],
+    sourceUrl: 'https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=121406'
   },
   {
     id: 'news-2026-1124-namja-rudolph',
-    date: '11/24予定',
+    date: '11/24〜',
     category: 'event',
     media: 'ナンジャタウン',
     icon: '🎪',
     title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾「聖ルドルフ祭り」11/24〜12/21開催決定！',
-    description: '池袋ナンジャタウンコラボ第7弾は聖ルドルフ！観月はじめ・不二裕太らの新規描き下ろしビジュアルグッズやコラボフード、オリジナルミニゲームを展開！',
+    description: '池袋ナンジャタウンコラボ第7弾は聖ルドルフ！観月はじめ・不二裕太らの新規描き下ろしビジュアルグッズやコラボフード、オリジナルガラポンを展開！',
     schoolIds: ['rudolph'],
     characters: ['観月はじめ', '不二裕太', '赤澤吉朗'],
     sourceUrl: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/'
   },
+  // ===== 12月以降の今後の確定予定 =====
   {
-    id: 'news-2026-1130-risingbeat-halloween',
-    date: '11/30',
+    id: 'news-2026-1216-medicos-jf',
+    date: '12/16〜',
     category: 'goods',
-    media: 'ブシロードクリエイティブ',
-    icon: '🎃',
-    title: '新テニプリ RisingBeat：ハロウィンVer.「ジオラマアクスタ」＆ホログラムビジュアルシート 11/30発売！',
-    description: 'テニラビのハロウィンイラスト使用グッズが登場！「Wisely Halloween ver.」（全7種）と「Enjoy Halloween ver.」（全10種）の2ライン展開。',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
-    characters: ['不二周助', '手塚国光', '跡部景吾', '白石蔵ノ介', '仁王雅治', '平等院鳳凰'],
-    sourceUrl: 'https://tenipuri.jp/news/goods/13444.html'
+    media: 'メディコス',
+    icon: '🌹',
+    title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆オンライン事前通販 12/16開始！',
+    description: '不二・跡部・幸村・白石・観月・切原の「薔薇とスーツ」描き下ろしイラストグッズが登場！会場特典イラストカード＆通販特典ミニカード付き！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'rudolph'],
+    characters: ['不二周助', '跡部景吾', '幸村精市', '白石蔵ノ介', '観月はじめ', '切原赤也'],
+    sourceUrl: 'https://www.medicos-e.net/news/'
   },
   {
-    id: 'news-2026-1130-isuruta',
-    date: '11月末',
-    category: 'goods',
-    media: 'メガハウス',
-    icon: '🎾',
-    title: 'メガハウス：人気ミニフィギュア『るかっぷ＆いるすた』不二周助・白石蔵ノ介 11月末発売！',
-    description: 'メガハウスの大人気フィギュアシリーズより不二周助＆白石蔵ノ介が新登場！見上げるポーズが可愛い「るかっぷ」と「いるすた」の2シリーズ展開。',
-    schoolIds: ['seigaku', 'shitenhoji'],
-    characters: ['不二周助', '白石蔵ノ介'],
-    sourceUrl: 'https://tenipuri.jp/news/goods/19041.html'
+    id: 'news-2026-1219-jumpfesta-stage',
+    date: '12/19〜12/20',
+    category: 'event',
+    media: 'ジャンプフェスタ',
+    icon: '🎪',
+    title: 'ジャンプフェスタ2027：ジャンプスーパーステージ『新テニスの王子様』12/19(土) 幕張メッセで開催！',
+    description: '皆川純子・甲斐田ゆき・諏訪部順一・相葉裕樹、そして原作者・許斐剛先生が登壇！最新情報の発表やメーカーブース先行グッズ販売多数！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'u17'],
+    characters: ['越前リョーマ', '不二周助', '跡部景吾', '入江奏多'],
+    sourceUrl: 'https://www.jumpfesta.com/stage/superstage/'
   },
-  // ===== 12月以降の今後の予定 =====
   {
-    id: 'news-2026-1210-calpin',
-    date: '12/10',
-    category: 'goods',
-    media: 'A-on STORE',
-    icon: '🐱',
-    title: '公式グッズ：越前家愛猫『カルピンとおうち時間 しりーず3』癒やしアイテム 12/10発売！',
-    description: 'A-on STORE限定！リョーマの愛猫カルピンの新作もこもこルームウェア＆癒やしグッズが登場！',
-    schoolIds: ['seigaku'],
-    characters: ['越前リョーマ'],
-    sourceUrl: 'https://tenipuri.jp/news/goods/19112.html'
+    id: 'news-2026-1222-namja-fudomine',
+    date: '12/22〜',
+    category: 'event',
+    media: 'ナンジャタウン',
+    icon: '⚡',
+    title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾「不動峰祭り」12/22〜1/18開催決定！',
+    description: '池袋ナンジャタウンコラボ第8弾は不動峰中学校！橘桔平・神尾アキラ・伊武深司らの限定描き下ろしグッズ＆ミニゲームが登場！',
+    schoolIds: ['fudomine'],
+    characters: ['橘桔平', '神尾アキラ', '伊武深司'],
+    sourceUrl: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/'
   },
   {
     id: 'news-2026-1224-kuji',
-    date: '12/24予定',
+    date: '12/24',
     category: 'goods',
-    media: 'BANDAI SPIRITS',
+    media: '一番くじ',
     icon: '🎁',
-    title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』12/24全国発売！',
-    description: 'クリスマスイブに登場！1回800円。越前リョーマ・手塚国光のMASTERLISE EXPIECEフィギュア＆ラストワン賞は不二周助フィギュア！ミニストップ・書店・ホビーショップ等にて。',
+    title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』12/24全国順次発売！',
+    description: '1回800円。越前リョーマ・手塚国光のMASTERLISE EXPIECEフィギュア＆ラストワン賞は不二周助フィギュア！乾汁タンブラーや部室の鍵風チャームなど！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '手塚国光', '不二周助'],
-    sourceUrl: 'https://1kuji.com/products/tenipuri2'
-  },
-  {
-    id: 'news-2027-0101-powanui',
-    date: '1月予定',
-    category: 'goods',
-    media: 'バンダイナムコヌイ',
-    icon: '🧸',
-    title: 'バンダイナムコヌイ：新ぬいぐるみシリーズ『ぽわぬい』手触り抜群のマスコットが新発売！',
-    description: '2027年新春登場！ふわふわ柔らかな癒やし系ぬいぐるみシリーズ『ぽわぬい』にテニプリメンバーがラインナップ！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介'],
-    sourceUrl: 'https://tenipuri.jp/news/goods/19239.html'
+    sourceUrl: 'https://1kuji.com/products/tenipuri'
   },
   {
     id: 'news-2027-0201-fila-sneakers',
@@ -2676,6 +2589,42 @@ const defaultNews = [
     schoolIds: ['seigaku', 'hyotei', 'rikkai'],
     characters: ['越前リョーマ', '跡部景吾', '幸村精市'],
     sourceUrl: 'https://www.fila.jp/contents/feature/fila_tenipuri.html'
+  },
+  {
+    id: 'news-2027-0201-atobe-figure',
+    date: '2月予定',
+    category: 'goods',
+    media: 'PROOF',
+    icon: '👑',
+    title: 'PROOF：1/8スケール完成品フィギュア「跡部景吾」2027年2月発売決定！',
+    description: 'PROOFより美麗な跡部景吾の1/8スケール完成品フィギュアが登場！威厳あふれるポージングと細部までこだわり抜いた造形。公式NEWSにて詳細公開中！',
+    schoolIds: ['hyotei'],
+    characters: ['跡部景吾'],
+    sourceUrl: 'https://tenipuri.jp/news/goods/19014.html'
+  },
+  {
+    id: 'news-2027-0220-isuruta2',
+    date: '2月下旬予定',
+    category: 'goods',
+    media: 'メガハウス',
+    icon: '🎾',
+    title: 'メガハウス：両面アクリルスタンド『いるすた 新テニスの王子様 vol.2』2027年2月発売！',
+    description: 'メガハウスの人気フチなし両面アクスタ「いるすた」第2弾！不二・幸村・仁王・赤也・白石・千歳の全6種が登場！',
+    schoolIds: ['seigaku', 'rikkai', 'shitenhoji'],
+    characters: ['不二周助', '幸村精市', '仁王雅治', '切原赤也', '白石蔵ノ介', '千歳千里'],
+    sourceUrl: 'https://www.megahobby.jp/'
+  },
+  {
+    id: 'news-2027-0326-anime-bdbox',
+    date: '3/26予定',
+    category: 'anime',
+    media: 'アニメ公式',
+    icon: '📺',
+    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』Blu-ray ＆ DVD BOX 3/26発売！',
+    description: '全13話を完全収録した4枚組BOX！描き下ろし収納ボックス、特典ディスク、大判ポストカード付属。公式特設ページにてトーナメント表や原画公開中！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
+    sourceUrl: 'https://tenipuri.jp/u17/selection-match/'
   }
 ];
 
@@ -2867,41 +2816,31 @@ async function fetchOfficialNews() {
 // ===== テニプリ 推し活カレンダー データベース（全項目：公式詳細個別URL直リンク設定・10月完全除外） =====
 const officialCalendarItems = [
   // 11 NOVEMBER
-  { month: 11, date: '11/4', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『U-17 決勝メンバー決定戦』第6話「やられたらやり返せ」放送', sub: 'テレ東ほか', url: 'https://v-storage.jp/anime/tenipuri/242250/' },
-  { month: 11, date: '11/6〜', pill: 'stage', pillText: 'テニミュ', title: 'ミュージカル『新テニスの王子様』The Final Stage 東京凱旋公演（〜11/15）', sub: 'Kanadevia Hall', url: 'https://www.tennimu.com/tennimu2_2026/' },
-  { month: 11, date: '11/6〜', pill: 'music', pillText: '音楽', title: 'FEEL MEE：TVアニメEDテーマ『GLANZ』（emBLEm=ADLER: 手塚・ボルク・Q・P）発売', sub: 'CD好評発売中', url: 'http://feelmee.jp/index.php/item/product/1297' },
-  { month: 11, date: '11/6〜', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェGratte：リョーマ＆リョーガ「ゆるスタ」コラボ（〜11/29）', sub: '全国11店舗', url: 'https://www.animate.co.jp/gratte/51043/' },
-  { month: 11, date: '11/7〜', pill: 'collab', pillText: 'コラボ', title: 'イオン限定：新テニ クリスマス「クッキー缶」（全5校）＆チョコインサブレ', sub: '', url: 'https://tenipuri.jp/news/goods/19631.html' },
-  { month: 11, date: '11/10締切', pill: 'goods', pillText: 'グッズ', title: 'ラウンドワン：コラボ第5弾 事後通販 予約受付終了', sub: 'Anime Store.JP', url: 'https://tenipuri.jp/news/news/19033.html' },
-  { month: 11, date: '11月2週', pill: 'goods', pillText: 'グッズ', title: 'フリュー：プライズマスコット『ちょぴぬいぷち』（氷帝）', sub: '', url: 'https://tenipuri.jp/news/16281.html' },
-  { month: 11, date: '11/14〜', pill: 'goods', pillText: 'グッズ', title: '公式ストア「テニプリスト」：新描き下ろし「酉の市ver.」新作グッズ', sub: '新宿マルイアネックス', url: 'https://tenipuri.jp/news/news/17397.html' },
-  { month: 11, date: '11/15〜', pill: 'event', pillText: 'イベント', title: 'バンダイナムコ Cross Store：『新テニ ～Cheer for the Prince～』応援コラボ', sub: '池袋（〜12/15）', url: 'https://event.bandainamco-am.co.jp/cx/tenipuri-ev/' },
-  { month: 11, date: '11/21〜', pill: 'event', pillText: 'イベント', title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア（〜12/13）', sub: '全国アニメイト', url: 'https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=112330' },
-  { month: 11, date: '11/21', pill: 'event', pillText: 'イベント', title: 'テニプリ25周年記念イベント『-Fever- Vol.2』開催（有明）', sub: '', url: 'https://tenipuri25th-event.bitfan.id/' },
+  { month: 11, date: '11/6〜11/15', pill: 'stage', pillText: 'テニミュ', title: 'ミュージカル『新テニスの王子様』The Final Stage 東京凱旋公演（本日大千秋楽）', sub: 'Kanadevia Hall', url: 'https://www.tennimu.com/' },
+  { month: 11, date: '11/12', pill: 'music', pillText: '音楽', title: 'FEEL MEE：2027年「バレンタイン・キッス」歌唱キャラ決定（菊丸英二＆ラルフ）', sub: '2027年発売', url: 'https://tennipri.feelmee.jp/index.php/news/' },
+  { month: 11, date: '11/13', pill: 'event', pillText: 'イベント', title: 'タワーレコード渋谷店：『Pickup Visual Lounge』開催決定発表', sub: '12/4〜開催', url: 'https://towershibuya.jp/news/2026/11/' },
+  { month: 11, date: '11/15〜', pill: 'event', pillText: 'イベント', title: 'バンダイナムコ Cross Store：『新テニ ～Cheer for the Prince～』池袋応援コラボ', sub: '〜12/15', url: 'https://event.bandainamco-am.co.jp/cx/tenipuri-ev/' },
+  { month: 11, date: '11/21〜', pill: 'event', pillText: 'イベント', title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア（〜12/13）', sub: '全国アニメイト', url: 'https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=121406' },
+  { month: 11, date: '11/21', pill: 'event', pillText: 'イベント', title: 'テニプリ25周年記念イベント『-Fever- Vol.2』開催（有明）', sub: '会場物販あり', url: 'https://tenipuri25th-event.bitfan.id/' },
   { month: 11, date: '11/24〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾 聖ルドルフ祭りコラボ', sub: '〜12/21', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 11, date: '11/30', pill: 'goods', pillText: 'グッズ', title: 'ブシロード：『新テニ RisingBeat』ハロウィンVer.ジオラマアクスタ発売', sub: '', url: 'https://tenipuri.jp/news/goods/13444.html' },
-  { month: 11, date: '11月末', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：人気ミニフィギュア『いるすた＆るかっぷ』不二周助・白石蔵ノ介', sub: '', url: 'https://tenipuri.jp/news/goods/19041.html' },
 
   // 12 DECEMBER
-  { month: 12, date: '12/10', pill: 'goods', pillText: 'グッズ', title: '公式グッズ：越前家愛猫『カルピンとおうち時間 しりーず3』癒やしアイテム', sub: '', url: 'https://tenipuri.jp/news/goods/19112.html' },
-  { month: 12, date: '12月3週', pill: 'goods', pillText: 'グッズ', title: 'フリュー：プライズマスコット『ちょぴぬいぷち』（立海）', sub: '', url: 'https://tenipuri.jp/news/16281.html' },
-  { month: 12, date: '12/22〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』不動峰祭りコラボ', sub: '', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 12, date: '12/24', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』全国発売', sub: '', url: 'https://1kuji.com/products/tenipuri2' },
-  { month: 12, date: '12月末', pill: 'goods', pillText: 'グッズ', title: 'ジャンプフェスタ：JF2027限定先行グッズ＆ちょこりんマスコット第2弾', sub: '', url: 'https://jumpsq.shueisha.co.jp/' },
+  { month: 12, date: '12/4〜', pill: 'event', pillText: 'イベント', title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』（〜12/18）', sub: '渋谷店', url: 'https://towershibuya.jp/news/2026/11/' },
+  { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆事前通販', sub: '', url: 'https://www.medicos-e.net/news/' },
+  { month: 12, date: '12/19', pill: 'event', pillText: 'イベント', title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』', sub: '幕張メッセ', url: 'https://www.jumpfesta.com/stage/superstage/' },
+  { month: 12, date: '12/22〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭りコラボ', sub: '〜1/18', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
+  { month: 12, date: '12/24', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』全国発売', sub: '', url: 'https://1kuji.com/products/tenipuri' },
 
   // 1 JANUARY (2027)
-  { month: 1, date: '1月予定', pill: 'goods', pillText: 'グッズ', title: 'バンダイナムコヌイ：『ぽわぬい』手触り抜群のマスコット新発売', sub: '', url: 'https://tenipuri.jp/news/goods/19239.html' },
-  { month: 1, date: '1月予定', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』青学祭りコラボ', sub: '', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 1, date: '1月予定', pill: 'goods', pillText: 'グッズ', title: 'フリュー：プライズマスコット『ちょぴぬいぷち』（四天宝寺）', sub: '', url: 'https://tenipuri.jp/news/16281.html' },
+  { month: 1, date: '1月予定', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ', sub: '', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
 
   // 2 FEBRUARY (2027)
   { month: 2, date: '2月予定', pill: 'collab', pillText: 'コラボ', title: 'FILA：アニメ25周年記念 コラボレーションスニーカー（青学・氷帝・立海モデル）', sub: '', url: 'https://www.fila.jp/contents/feature/fila_tenipuri.html' },
-  { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：跡部景吾 1/8スケール完成品フィギュア', sub: '', url: 'https://tenipuri.jp/news/goods/19014.html' },
-  { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：人気ミニフィギュア『いるすた②』新発売', sub: '', url: 'https://tenipuri.jp/news/goods/19041.html' },
-  { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'フリュー：プライズマスコット『ちょぴぬいぷち』（比嘉）', sub: '', url: 'https://tenipuri.jp/news/16281.html' },
+  { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'PROOF：跡部景吾 1/8スケール完成品フィギュア', sub: '', url: 'https://tenipuri.jp/news/goods/19014.html' },
+  { month: 2, date: '2月下旬予定', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：両面アクリルスタンド『いるすた 新テニスの王子様 vol.2』', sub: '', url: 'https://www.megahobby.jp/' },
 
   // 3 MARCH (2027)
-  { month: 3, date: '3月予定', pill: 'goods', pillText: 'グッズ', title: 'フリュー：プライズマスコット『ちょぴぬいぷち』（U-17日本代表）', sub: '', url: 'https://tenipuri.jp/news/16281.html' }
+  { month: 3, date: '3/26予定', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニスの王子様 U-17 決勝メンバー決定戦』Blu-ray ＆ DVD BOX発売', sub: '全13話収録', url: 'https://tenipuri.jp/u17/selection-match/' }
 ];
 
 // 表示中ニュースとスケジュールを自動統合（3日以上前の過去・URLのないものは完全除外）
