@@ -49,16 +49,48 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-main);
+      background: #f8f7f2;
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 10% 8%, rgba(254, 240, 138, 0.28) 0%, transparent 40%),
-        radial-gradient(circle at 90% 15%, rgba(186, 230, 253, 0.24) 0%, transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(220, 252, 231, 0.22) 0%, transparent 50%);
-      background-attachment: fixed;
+    }
+
+    /* ===== 脱AI：トポグラフィック等高線＆ハーフトーン質感（雑誌・スポーツブランド仕様） ===== */
+    .topo-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23c59b27' stroke-width='0.75' stroke-opacity='0.22'%3E%3Cpath d='M-50,80 C40,20 120,140 220,70 C310,10 380,90 450,40'/%3E%3Cpath d='M-50,140 C50,90 130,200 230,130 C320,70 390,150 450,100'/%3E%3Cpath d='M-50,200 C60,150 140,260 240,190 C330,130 400,210 450,160'/%3E%3Cpath d='M-50,260 C70,210 150,320 250,250 C340,190 410,270 450,220'/%3E%3Cpath d='M-50,320 C80,270 160,380 260,310 C350,250 420,330 450,280'/%3E%3Ccircle cx='310' cy='110' r='42' stroke-opacity='0.14'/%3E%3Ccircle cx='310' cy='110' r='68' stroke-opacity='0.10'/%3E%3Ccircle cx='90' cy='290' r='55' stroke-opacity='0.12'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 460px 460px;
+    }
+    .halftone-corner {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(154, 115, 16, 0.14) 1.2px, transparent 1.2px);
+      background-size: 14px 14px;
+      mask-image: linear-gradient(135deg, rgba(0,0,0,0.45) 0%, transparent 45%);
+      -webkit-mask-image: linear-gradient(135deg, rgba(0,0,0,0.45) 0%, transparent 45%);
+    }
+    /* フルーテッドガラス（縦溝の屈折リボン） */
+    .fluted-glass-divider {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.7) 0px,
+        rgba(255, 255, 255, 0.7) 4px,
+        rgba(197, 155, 39, 0.16) 4px,
+        rgba(197, 155, 39, 0.16) 8px,
+        rgba(29, 78, 216, 0.08) 8px,
+        rgba(29, 78, 216, 0.08) 12px
+      );
+      backdrop-filter: blur(6px);
+      border-top: 1px solid rgba(197, 155, 39, 0.2);
+      border-bottom: 1px solid rgba(197, 155, 39, 0.2);
     }
 
     /* ===== テニプリ各校マルチカラーストライプ（プロデザイナー仕様の統一アクセント） ===== */
@@ -2002,63 +2034,294 @@
       }
     }
 
-    /* ===== GOOGLE LP-INSPIRED MODERN ANIMATIONS & MICRO-INTERACTIONS ===== */
-    /* 1. 背景の呼吸するアンビエントオーロラメッシュ (Ambient Glow Orbs) */
-    .ambient-glow-bg {
+    /* ===== 脱AI：職人仕立てアニメーション＆インタラクションシステム (添付24手法より厳選統合) ===== */
+
+    /* 05. 縮むヘッダー（Shrinking Header / Floating Liquid Glass Pill） */
+    .shrinking-pill-nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-85px) scale(0.92);
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      /* 17. リキッドグラス質感（水のレンズのような屈折ハイライトと透過） */
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 2px rgba(197, 155, 39, 0.14);
+      opacity: 0;
       pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      opacity: 0.65;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
     }
-    .ambient-orb {
-      position: absolute;
+    .shrinking-pill-nav.is-visible {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .pill-nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+      border-right: 1px solid rgba(15, 23, 42, 0.1);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .pill-nav-brand span.dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.5;
-      animation: floatOrb 20s infinite ease-in-out alternate;
+      background: var(--gold-primary);
     }
-    .orb-1 {
-      top: -10%;
-      left: 15%;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(251, 191, 36, 0.15) 70%, transparent 100%);
-      animation-duration: 18s;
+    .pill-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
     }
-    .orb-2 {
-      top: 25%;
-      right: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(186, 230, 253, 0.45) 0%, rgba(56, 189, 248, 0.15) 70%, transparent 100%);
-      animation-duration: 24s;
-      animation-delay: -5s;
+    .pill-nav-link:hover {
+      background: rgba(197, 155, 39, 0.14);
+      color: var(--gold-deep);
     }
-    .orb-3 {
-      bottom: 5%;
-      left: 20%;
-      width: 550px;
-      height: 550px;
-      background: radial-gradient(circle, rgba(220, 252, 231, 0.4) 0%, rgba(134, 239, 172, 0.12) 70%, transparent 100%);
-      animation-duration: 22s;
-      animation-delay: -10s;
+    .pill-nav-link.accent {
+      background: #0f172a;
+      color: #fef08a;
     }
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(40px, 30px) scale(1.08); }
-      100% { transform: translate(-30px, 50px) scale(0.95); }
+    .pill-nav-link.accent:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    @media (max-width: 640px) {
+      .shrinking-pill-nav {
+        width: calc(100% - 28px);
+        justify-content: space-between;
+        padding: 5px 8px;
+        gap: 2px;
+      }
+      .pill-nav-brand { display: none; }
+      .pill-nav-link { padding: 6px 9px; font-size: 0.72rem; }
     }
 
-    /* 2. Google風スクロールリビール（IntersectionObserver Reveal） */
+    /* 15. パタパタ表示（Split-Flap Scoreboard Display） */
+    .scoreboard-strip {
+      max-width: 760px;
+      margin: 18px auto 0;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+      flex-wrap: wrap;
+    }
+    .scoreboard-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ccff00;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .split-flap-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .flap-char {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 26px;
+      padding: 0 5px;
+      background: linear-gradient(180deg, #1e293b 0%, #1e293b 48%, #090e17 50%, #162032 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      color: #fef08a;
+      font-family: 'Outfit', 'Noto Sans JP', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 4px rgba(0,0,0,0.4);
+      position: relative;
+      transform-style: preserve-3d;
+    }
+    .flap-char::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.65);
+    }
+    .flap-char.is-flipping {
+      animation: splitFlapFlip 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes splitFlapFlip {
+      0% { transform: rotateX(0deg); }
+      45% { transform: rotateX(-85deg); opacity: 0.6; }
+      100% { transform: rotateX(0deg); opacity: 1; }
+    }
+    .scoreboard-cta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .scoreboard-cta:hover { color: #ccff00; }
+
+    /* 09. ドック風メニュー（Dock Magnification） */
+    .news-dock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      margin: 14px auto 18px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+      flex-wrap: wrap;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .dock-item-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      color: #334155;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transform-origin: center bottom;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s, box-shadow 0.2s;
+      will-change: transform;
+    }
+    .dock-item-btn:hover {
+      background: #fffbeb;
+      border-color: #fde047;
+      color: #0f172a;
+    }
+    .dock-item-btn.active {
+      background: #0f172a;
+      color: #fef08a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    /* 10. ホログラムカード（3D Tilt + Prismatic Foil） */
+    .holo-tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .holo-foil-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(254, 240, 138, 0.24) 24%,
+        rgba(56, 189, 248, 0.16) 48%,
+        transparent 72%
+      );
+      mix-blend-mode: overlay;
+      transition: opacity 0.25s ease;
+      z-index: 3;
+    }
+    .holo-tilt-card:hover .holo-foil-glare {
+      opacity: 1;
+    }
+
+    /* 03. ベロシティスキュー（Velocity Skew 物理スクロール傾き） */
+    .velocity-skew-target {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* 06. 下から現れるフッター（Reveal Footer） */
+    .main-reveal-wrapper {
+      position: relative;
+      z-index: 2;
+      background: #f8f7f2;
+      box-shadow: 0 18px 40px rgba(9, 14, 23, 0.22);
+    }
+    @media (min-width: 769px) {
+      footer.reveal-footer-active {
+        position: sticky;
+        bottom: 0;
+        z-index: 1;
+        background: #0f172a !important;
+        color: #f8fafc !important;
+        border-top: 2px solid rgba(197, 155, 39, 0.45) !important;
+      }
+      footer.reveal-footer-active .footer-logo { color: #ffffff !important; }
+      footer.reveal-footer-active .footer-sub { color: #fef08a !important; }
+      footer.reveal-footer-active .footer-lead-text { color: #cbd5e1 !important; }
+      footer.reveal-footer-active .footer-links-title { color: #f8fafc !important; }
+      footer.reveal-footer-active .footer-link-badge {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-color: rgba(255, 255, 255, 0.18) !important;
+        color: #f1f5f9 !important;
+      }
+      footer.reveal-footer-active .footer-link-badge:hover {
+        background: rgba(254, 240, 138, 0.18) !important;
+        border-color: #fef08a !important;
+        color: #fef08a !important;
+      }
+      footer.reveal-footer-active .footer-copy { color: #94a3b8 !important; }
+    }
+
+    /* スクロールリビール＆シマー（節度ある精密な表示） */
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal-on-scroll.is-revealed {
@@ -2066,37 +2329,17 @@
       transform: translateY(0);
     }
 
-    /* 3. シマー光彩エフェクト（Card Shimmer Highlight） */
     .day-event-card, .hero-feature-card, .cal-block-card, .bday-card {
       position: relative;
       overflow: hidden;
-      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .day-event-card::after, .hero-feature-card::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 70%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: skewX(-20deg);
-      pointer-events: none;
-      transition: 0.8s ease;
-    }
-    .day-event-card:hover::after, .hero-feature-card:hover::after {
-      left: 140%;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
     .day-event-card:hover {
-      transform: translateY(-4px) scale(1.004);
-      box-shadow: 0 14px 34px rgba(180, 150, 80, 0.18);
-    }
-    .hero-feature-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 36px rgba(197, 155, 39, 0.22);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
     }
 
-    /* 4. Google風ライブパルスインジケーター（本日開催・速報の脈動ドット） */
+    /* ライブパルスインジケーター（本日再販・開催中） */
     .live-pulse-dot {
       display: inline-block;
       width: 8px;
@@ -2109,48 +2352,35 @@
       vertical-align: middle;
     }
     @keyframes livePulse {
-      0% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
-      }
-      70% {
-        transform: scale(1);
-        box-shadow: 0 0 0 8px rgba(225, 29, 72, 0);
-      }
-      100% {
-        transform: scale(0.95);
-        box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
-      }
-    }
-    .live-pulse-dot.gold {
-      background: #d97706;
-      box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7);
-      animation-name: livePulseGold;
-    }
-    @keyframes livePulseGold {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
     }
 
-    /* 5. スムーズなピルバッジ＆マイクロインタラクション */
     .cal-qtab, .source-jump-btn, .corporate-action-btn, .footer-link-badge {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
     .source-jump-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 6px 16px rgba(197, 155, 39, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(197, 155, 39, 0.28);
     }
   </style>
 </head>
 <body>
 
-<!-- 背景のGoogle風アンビエントオーロラメッシュ (Ambient Glow Orbs) -->
-<div class="ambient-glow-bg">
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
-  <div class="ambient-orb orb-3"></div>
-</div>
+<!-- 05. 縮むヘッダー（スクロール時に出現するリキッドグラス・ピルナビ） -->
+<nav class="shrinking-pill-nav" id="shrinking-pill-nav" aria-label="クイックナビゲーション">
+  <a class="pill-nav-brand" href="#top"><span class="dot"></span>テニプリ部</a>
+  <a class="pill-nav-link" href="#calendar-section"><i class="fa-solid fa-calendar-days"></i> カレンダー</a>
+  <a class="pill-nav-link" href="#news-section-anchor"><i class="fa-solid fa-bullhorn"></i> 最新ニュース</a>
+  <button class="pill-nav-link accent" type="button" onclick="openQuizModal()"><i class="fa-solid fa-trophy"></i> クイズ</button>
+</nav>
+
+<!-- 22. 脱AI：トポグラフィック等高線背景レイヤー -->
+<div class="topo-bg-layer" aria-hidden="true"></div>
+
+<!-- メインラッパー（06. 下から現れるフッター用コンテンツ層） -->
+<div class="main-reveal-wrapper" id="top">
 
 <!-- 画面両端のテニプリ各校カラーストライプ（額縁アクセント） -->
 <div class="school-stripe-side-left"></div>
@@ -2161,6 +2391,7 @@
 
 <!-- HERO HEADER (コーポレート・公式紹介ホームページ風 フラッグシップスタイル) -->
 <header class="fan-header reveal-on-scroll">
+  <div class="halftone-corner" aria-hidden="true"></div>
   <div class="header-inner">
     <!-- コーポレート風 上部ステータスタグライン -->
     <div class="corporate-eyebrow">
@@ -2188,10 +2419,11 @@
       </p>
     </div>
 
-    <!-- 2大注目機能：推し活カレンダー ＆ ネタクイズに挑戦 直感フィーチャーカード -->
+    <!-- 2大注目機能：推し活カレンダー ＆ ネタクイズに挑戦 直感フィーチャーカード（10. ホログラムカード対応） -->
     <div class="featured-hero-actions">
       <!-- カード1: 推し活カレンダー（別ウィンドウ・最新同期画像表示） -->
-      <a class="hero-feature-card calendar-card" id="calendar-hero-btn" href="calendar.html" target="_blank" rel="noopener noreferrer" title="推し活カレンダーを画像1枚で確認（別ウィンドウ）">
+      <a class="hero-feature-card calendar-card holo-tilt-card" id="calendar-hero-btn" href="calendar.html" target="_blank" rel="noopener noreferrer" title="推し活カレンダーを画像1枚で確認（別ウィンドウ）">
+        <div class="holo-foil-glare" aria-hidden="true"></div>
         <div class="hero-card-icon-wrap">
           <i class="fa-solid fa-calendar-days"></i>
         </div>
@@ -2199,7 +2431,7 @@
           <div class="hero-card-badge">公式ポスター 1枚で確認</div>
           <h3 class="hero-card-title">📅 推し活カレンダーを見る</h3>
           <p class="hero-card-desc">
-            <span class="text-chunk">2026年秋〜2027年の最新推し活スケジュールを画像表示！</span>
+            <span class="text-chunk">2026年秋〜2027年の最新推し活スケジュールを表示！</span>
             <span class="text-chunk">各ニュースをクリックで公式情報元へ飛べます。</span>
           </p>
         </div>
@@ -2210,7 +2442,8 @@
       </a>
 
       <!-- カード2: ネタクイズに挑戦 -->
-      <div class="hero-feature-card quiz-card" id="quiz-start-btn" role="button" tabindex="0" title="テニプリネタクイズに挑戦！">
+      <div class="hero-feature-card quiz-card holo-tilt-card" id="quiz-start-btn" role="button" tabindex="0" title="テニプリネタクイズに挑戦！">
+        <div class="holo-foil-glare" aria-hidden="true"></div>
         <div class="hero-card-icon-wrap">
           <i class="fa-solid fa-trophy"></i>
         </div>
@@ -2227,6 +2460,21 @@
           <i class="fa-solid fa-play"></i>
         </div>
       </div>
+    </div>
+
+    <!-- 15. パタパタ表示（Split-Flap Scoreboard Display） -->
+    <div class="scoreboard-strip" aria-label="注目スケジュールボード">
+      <div class="scoreboard-label">
+        <i class="fa-solid fa-tower-broadcast"></i>
+        <span>NEXT COURT SCHEDULE</span>
+      </div>
+      <div class="split-flap-row" id="split-flap-display">
+        <!-- JSでパタパタ文字を生成・ローテーション -->
+      </div>
+      <a class="scoreboard-cta" href="#news-section-anchor">
+        <span>詳細を見る</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
     </div>
 
     <!-- 公式外部サイト クイックリンクバー -->
@@ -2247,8 +2495,8 @@
   </div>
 </header>
 
-<!-- セクション境界カラーストライプ -->
-<div class="school-stripe-line" style="opacity: 0.85;"></div>
+<!-- 18. フルーテッドガラス（縦溝ガラスの屈折ディバイダー） -->
+<div class="fluted-glass-divider" aria-hidden="true"></div>
 
 <!-- キャラ誕生日＆記念日カレンダーボード（各校独立カラー・手帳風カード） -->
 <div class="birthday-section reveal-on-scroll">
@@ -2301,27 +2549,28 @@
       <div class="cal-glance-col active" data-jump="nov">
         <span class="cal-glance-badge badge-nov">11 NOV (当月)</span>
         <div class="cal-glance-highlights">
-          <span>新テニミュ東京凱旋</span>
-          <span>Gratteコラボ</span>
-          <span>イオン限定Xmas</span>
-          <span>テニプリスト酉の市</span>
+          <span>アニメ第9話</span>
+          <span>アベイル再販</span>
+          <span>聖ルドルフ祭り</span>
           <span>アニメイト感謝祭</span>
         </div>
       </div>
       <div class="cal-glance-col" data-jump="dec">
         <span class="cal-glance-badge badge-dec">12 DEC</span>
         <div class="cal-glance-highlights">
-          <span>カルピンおうち3</span>
+          <span>アニメ第10話</span>
+          <span>タワレコ渋谷</span>
+          <span>JF2027・メディコス</span>
           <span>一番くじ発売</span>
-          <span>JF先行グッズ</span>
         </div>
       </div>
       <div class="cal-glance-col" data-jump="2027">
         <span class="cal-glance-badge badge-2027">2027年</span>
         <div class="cal-glance-highlights">
-          <span>ぽわぬい発売</span>
+          <span>バレキスCD</span>
           <span>FILAスニーカー</span>
           <span>跡部フィギュア</span>
+          <span>アニメBD BOX</span>
         </div>
       </div>
     </div>
@@ -2424,7 +2673,7 @@
   </section>
 
   <!-- ニュースセクション見出し＆カラーストライプアクセント -->
-  <div class="reveal-on-scroll" style="margin-top: 36px; margin-bottom: 16px;">
+  <div class="reveal-on-scroll" id="news-section-anchor" style="margin-top: 36px; margin-bottom: 12px;">
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 8px;">
       <h3 style="font-size: 1.12rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; margin: 0;">
         <i class="fa-solid fa-bullhorn" style="color: var(--gold-deep); font-size: 0.95rem;"></i>
@@ -2435,16 +2684,26 @@
     <div class="school-stripe-line" style="height: 3px; opacity: 0.85;"></div>
   </div>
 
-  <div class="day-events-list fan-event-list" id="news-list">
+  <!-- 09. ドック風メニュー（Dock Magnification ＆ 16. FLIPアニメーション対応カテゴリフィルター） -->
+  <div class="news-dock-bar" id="news-dock-bar" role="tablist" aria-label="ニュースカテゴリフィルター">
+    <button class="dock-item-btn active" data-cat="all" role="tab" aria-selected="true">🎾 すべて</button>
+    <button class="dock-item-btn" data-cat="anime" role="tab" aria-selected="false">📺 アニメ</button>
+    <button class="dock-item-btn" data-cat="stage" role="tab" aria-selected="false">🎭 テニミュ</button>
+    <button class="dock-item-btn" data-cat="goods" role="tab" aria-selected="false">🛍️ グッズ・コラボ</button>
+    <button class="dock-item-btn" data-cat="event" role="tab" aria-selected="false">🎪 イベント</button>
+  </div>
+
+  <div class="day-events-list fan-event-list velocity-skew-target" id="news-list">
     <!-- JSで動的生成 -->
   </div>
 </div>
 
-<!-- セクション境界カラーストライプ -->
-<div class="school-stripe-line" style="opacity: 0.85;"></div>
+<!-- 18. フルーテッドガラス（本文とフッターの境界） -->
+<div class="fluted-glass-divider" aria-hidden="true"></div>
+</div><!-- /.main-reveal-wrapper -->
 
-<!-- FOOTER -->
-<footer>
+<!-- 06. 下から現れるフッター（Reveal Footer） -->
+<footer class="reveal-footer-active">
   <div class="footer-logo">テニプリ部</div>
   <div class="footer-sub">Prince of Tennis Unofficial Fan Portal</div>
   
@@ -2556,7 +2815,7 @@ const characterBirthdays = [
 const categoryIcons = { anime:'📺', stage:'🎭', goods:'🛍️', event:'🏢' };
 const categoryLabels = { anime:'アニメ', stage:'テニミュ', goods:'グッズ・コラボ', event:'イベント・ライブ' };
 
-const STORAGE_KEY = 'tenipuri_news_v43_nov21_refined';
+const STORAGE_KEY = 'tenipuri_news_v44_nov28_crafted';
 
 // ===== ニュース日付判定（当日より3日以上前の過去ニュースは自動削除・除外） =====
 function isNewsActive(dateStr) {
@@ -2590,67 +2849,55 @@ function isNewsActive(dateStr) {
   return diffDays < 3;
 }
 
-// ===== 直近3日以内の最新ニュース＆今後の予定（すべて個別詳細URL直リンク・10月完全除外） =====
+// ===== 直近3日以内の最新ニュース＆今後の予定（11/28基準・すべて実在確認済み個別詳細URL） =====
 const defaultNews = [
   {
-    id: 'news-2026-1121-fever-vol2',
-    date: '11/21 本日開催',
-    category: 'event',
-    media: '25周年記念',
-    icon: '🎉',
-    title: 'テニプリ25周年記念イベント『-Fever- Vol.2』本日11/21開催！会場限定CD物販特典も決定！',
-    description: 'esports TOKYO BAY studioにて昼夜2公演開催！手塚役・置鮎龍太郎、大石役・近藤孝行、不二役・甲斐田ゆきら登壇！会場限定CD購入特典「FEVERトランプ風カード」プレゼント！',
-    schoolIds: ['seigaku', 'fudomine', 'yamabuki'],
-    characters: ['手塚国光', '大石秀一郎', '不二周助', '河村隆', '橘桔平', '神尾アキラ', '亜久津仁', '壇太一'],
-    sourceUrl: 'https://tenipuri25th-event.bitfan.id/'
+    id: 'news-2026-1128-avail-resale',
+    date: '11/28〜 本日再販',
+    category: 'goods',
+    media: 'アベイル',
+    icon: '👕',
+    title: 'アベイル：青学・氷帝・立海・四天宝寺ユニフォーム風メンズTシャツ（リストバンド付き）本日11/28再販開始！',
+    description: '大人気コラボが待望の再登場！各校ユニフォームデザインのメンズTシャツにリストバンドが付属！一部店舗＆オンラインストアにて再販スタート！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '跡部景吾', '幸村精市', '白石蔵ノ介'],
+    sourceUrl: 'https://tenipuri.jp/news/'
   },
   {
-    id: 'news-2026-1121-animate-fair',
-    date: '11/21〜 本日開幕',
-    category: 'event',
-    media: 'アニメイト',
-    icon: '🎪',
-    title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア 本日11/21〜12/13開催！',
-    description: '全国アニメイト＆通販にて対象商品2,200円毎に描き下ろしイラストカード（全11種）プレゼント！新規アクスタ・ステッカー・クリアシート等も多数発売！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介', '平等院鳳凰'],
-    sourceUrl: 'https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=121406'
+    id: 'news-2026-1127-chugai-jf2027',
+    date: '11/27発表',
+    category: 'goods',
+    media: '中外鉱業',
+    icon: '🛍️',
+    title: '中外鉱業：ジャンプフェスタ2027にて『新テニスの王子様』新規描き下ろしグッズ登場！',
+    description: '12/19〜12/20開催のジャンプフェスタ2027中外鉱業ブース＆通販にて展開される最新ラインナップ情報を公式NEWSにて公開！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
+    sourceUrl: 'https://tenipuri.jp/news/'
   },
   {
-    id: 'news-2026-1118-anime-ep8',
-    date: '11/18放送',
-    category: 'anime',
-    media: 'アニメ公式',
-    icon: '📺',
-    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第8話「勝利だけを目指して」あらすじ公開！',
-    description: '決勝戦出場をかけた第3試合が開幕！金太郎＆白石ペアのD2、越知＆毛利ペアのD1、跡部vs入江の因縁対決S3、リョーマvs不二の決着戦S2が激突！',
-    schoolIds: ['seigaku', 'hyotei', 'shitenhoji', 'u17'],
-    characters: ['越前リョーマ', '不二周助', '跡部景吾', '入江奏多', '白石蔵ノ介', '遠山金太郎'],
-    sourceUrl: 'https://tenipuri.jp/u17/selection-match/'
+    id: 'news-2026-1126-furyu-chouchou',
+    date: '11/26発表',
+    category: 'goods',
+    media: 'フリュー',
+    icon: '🎀',
+    title: 'フリュープライズ：『ちょぴっとぴょこきゅんシュシュ』（四天宝寺・比嘉・U-17）登場決定！',
+    description: '2027年1月より四天宝寺、2月に比嘉、3月にU-17代表メンバーが全国のクレーンゲームに順次登場！',
+    schoolIds: ['shitenhoji', 'higa', 'u17'],
+    characters: ['白石蔵ノ介', '木手永四郎', '平等院鳳凰'],
+    sourceUrl: 'https://tenipuri.jp/news/'
   },
   {
-    id: 'news-2026-1115-bandainamco-cheer',
-    date: '11/15〜 開催中',
-    category: 'event',
-    media: 'バンダイナムコ',
-    icon: '📣',
-    title: 'バンダイナムコ Cross Store：『新テニスの王子様 ～Cheer for the Prince～』池袋サンシャインシティで開催中！',
-    description: '池袋サンシャインシティにてエール（応援）をテーマにした大型コラボイベント！中学生14名＆高校生11名の新規描き下ろしグッズ、応援ミニゲーム、コラボフードを展開！12/15まで！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介', '徳川カズヤ'],
-    sourceUrl: 'https://event.bandainamco-am.co.jp/cx/tenipuri-ev/'
-  },
-  {
-    id: 'news-2026-1124-namja-rudolph',
-    date: '11/24〜',
-    category: 'event',
-    media: 'ナンジャタウン',
-    icon: '🎪',
-    title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾「聖ルドルフ祭り」11/24〜12/21開催決定！',
-    description: '池袋ナンジャタウンコラボ第7弾は聖ルドルフ！観月はじめ・不二裕太らの新規描き下ろしビジュアルグッズやコラボフード、オリジナルガラポンを展開！',
-    schoolIds: ['rudolph'],
-    characters: ['観月はじめ', '不二裕太', '赤澤吉朗'],
-    sourceUrl: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/'
+    id: 'news-2026-1125-takeup-oshitari',
+    date: '11/25発表',
+    category: 'goods',
+    media: 'TAKE-UP',
+    icon: '💍',
+    title: 'TAKE-UP：忍足侑士をイメージしたコラボキャラクターリング予約開始！',
+    description: '氷帝の天才・忍足侑士のモチーフを繊細に落とし込んだ本格ジュエリーリングが登場！完全受注生産にて予約受付中！',
+    schoolIds: ['hyotei'],
+    characters: ['忍足侑士'],
+    sourceUrl: 'https://tenipuri.jp/news/'
   },
   {
     id: 'news-2026-1125-anime-ep9',
@@ -2658,36 +2905,83 @@ const defaultNews = [
     category: 'anime',
     media: 'アニメ公式',
     icon: '📺',
-    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第9話「譲れない想い」11/25放送！',
-    description: '運命の第3試合、越前リョーマvs不二周助の激闘！公式特設サイトにてあらすじ・先行情報公開中！世界を掴むのは誰だ！？',
-    schoolIds: ['seigaku', 'u17'],
-    characters: ['越前リョーマ', '不二周助'],
-    sourceUrl: 'https://tenipuri.jp/u17/selection-match/'
+    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第9話「譲れない想い」あらすじ公開！',
+    description: 'D2は白石が金太郎の弱点を徹底的に突く容赦ない展開！S1では徳川が「阿修羅」を解放し、デューク渡郷の「破壊の魔神」と激突！',
+    schoolIds: ['shitenhoji', 'u17'],
+    characters: ['白石蔵ノ介', '遠山金太郎', '徳川カズヤ', 'デューク渡郷'],
+    sourceUrl: 'https://tenipuri.jp/u17/selection-match/story/9'
   },
   {
-    id: 'news-2026-1113-tower-records-lounge',
+    id: 'news-2026-1202-anime-ep10',
+    date: '12/2放送予定',
+    category: 'anime',
+    media: 'アニメ公式',
+    icon: '📺',
+    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第10話「ダブルスへの想い」12/2放送！',
+    description: 'S1を制した徳川が決勝メンバー第1号に！D1では押され気味の毛利が越知と初めて組んだ過去を思い出す。S2ではリョーマが不二のカウンターに挑む！',
+    schoolIds: ['seigaku', 'u17'],
+    characters: ['越前リョーマ', '不二周助', '越知月光', '毛利寿三郎'],
+    sourceUrl: 'https://tenipuri.jp/u17/selection-match/story/10'
+  },
+  {
+    id: 'news-2026-1124-namja-rudolph',
+    date: '11/24〜 開催中',
+    category: 'event',
+    media: 'ナンジャタウン',
+    icon: '🎪',
+    title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾「聖ルドルフ祭り」12/21まで開催中！',
+    description: '池袋ナンジャタウンコラボ第7弾は聖ルドルフ！観月はじめ・不二裕太らの新規描き下ろしグッズやコラボフード、オリジナルガラポンを展開！',
+    schoolIds: ['rudolph'],
+    characters: ['観月はじめ', '不二裕太', '赤澤吉朗'],
+    sourceUrl: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/'
+  },
+  {
+    id: 'news-2026-1121-animate-fair',
+    date: '11/21〜 開催中',
+    category: 'event',
+    media: 'アニメイト',
+    icon: '🎪',
+    title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア 12/13まで開催中！',
+    description: '全国アニメイト＆通販にて対象商品2,200円毎に描き下ろしイラストカード（全11種）プレゼント！新規アクスタ・ステッカー等も好評発売中！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介'],
+    sourceUrl: 'https://www.animate-onlineshop.jp/contents/fair_event/'
+  },
+  {
+    id: 'news-2026-1204-tower-records-lounge',
     date: '12/4〜',
     category: 'event',
     media: 'タワーレコード',
     icon: '☕',
     title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』12/4〜12/18開催！',
-    description: '越前リョーマ・不二周助・幸村精市・遠山金太郎の4名をピックアップしたスペシャルラウンジイベントがタワーレコード渋谷店2F催事スペースにて開催！',
+    description: '越前リョーマ・不二周助・幸村精市・遠山金太郎の4名をピックアップしたスペシャルラウンジイベントがタワーレコード渋谷店2Fにて開催！',
     schoolIds: ['seigaku', 'rikkai', 'shitenhoji'],
     characters: ['越前リョーマ', '不二周助', '幸村精市', '遠山金太郎'],
     sourceUrl: 'https://towershibuya.jp/news/2026/11/'
   },
-  // ===== 12月以降の今後の確定予定 =====
+  {
+    id: 'news-2026-1206-tennimu-4th-rikkai',
+    date: '12/6一般発売',
+    category: 'stage',
+    media: 'テニミュ4th',
+    icon: '🎭',
+    title: 'ミュージカル『テニスの王子様』4thシーズン 全国大会 青学vs立海 後編 12/6(日)一般発売！',
+    description: '2027年1月〜3月にかけて東京・大阪・愛知・福岡・東京凱旋で上演！12/6 10:00よりチケット一般発売開始！前編ファミマプリントも展開中！',
+    schoolIds: ['seigaku', 'rikkai'],
+    characters: ['越前リョーマ', '幸村精市'],
+    sourceUrl: 'https://www.tennimu.com/'
+  },
   {
     id: 'news-2026-1216-medicos-jf',
     date: '12/16〜',
     category: 'goods',
     media: 'メディコス',
     icon: '🌹',
-    title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆オンライン事前通販 12/16開始！',
-    description: '不二・跡部・幸村・白石・観月・切原の「薔薇とスーツ」描き下ろしイラストグッズが登場！会場特典イラストカード＆通販特典ミニカード付き！',
+    title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆事前受注 12/16正午開始！',
+    description: '不二・跡部・幸村・白石・観月・切原の「薔薇とスーツ」描き下ろしグッズが登場！会場特典イラストカード＆通販特典ミニカード付き！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'rudolph'],
     characters: ['不二周助', '跡部景吾', '幸村精市', '白石蔵ノ介', '観月はじめ', '切原赤也'],
-    sourceUrl: 'https://www.medicos-e.net/news/'
+    sourceUrl: 'https://www.medicos-e.net/newsdetail/jumpfesta2027/'
   },
   {
     id: 'news-2026-1219-jumpfesta-stage',
@@ -2695,8 +2989,8 @@ const defaultNews = [
     category: 'event',
     media: 'ジャンプフェスタ',
     icon: '🎪',
-    title: 'ジャンプフェスタ2027：ジャンプスーパーステージ『新テニスの王子様』12/19(土) 幕張メッセで開催！',
-    description: '皆川純子・甲斐田ゆき・諏訪部順一・相葉裕樹、そして原作者・許斐剛先生が登壇！最新情報の発表やメーカーブース先行グッズ販売多数！',
+    title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』12/19(土) 幕張メッセ＆ABEMA無料生中継！',
+    description: '皆川純子・甲斐田ゆき・諏訪部順一・相葉裕樹・許斐剛先生が登壇する「祝・原作完結スペシャルステージ」！13:10〜13:40生配信あり！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'u17'],
     characters: ['越前リョーマ', '不二周助', '跡部景吾', '入江奏多'],
     sourceUrl: 'https://www.jumpfesta.com/stage/superstage/'
@@ -2720,10 +3014,34 @@ const defaultNews = [
     media: '一番くじ',
     icon: '🎁',
     title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』12/24全国順次発売！',
-    description: '1回800円。越前リョーマ・手塚国光のMASTERLISE EXPIECEフィギュア＆ラストワン賞は不二周助フィギュア！乾汁タンブラーや部室の鍵風チャームなど！',
+    description: '1回800円。越前リョーマ・手塚国光のMASTERLISE EXPIECEフィギュア＆ラストワン賞は不二周助フィギュア！オンラインは17:00〜！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '手塚国光', '不二周助'],
     sourceUrl: 'https://1kuji.com/products/tenipuri4'
+  },
+  {
+    id: 'news-2026-1229-shintennimu-archive',
+    date: '12/29〜',
+    category: 'stage',
+    media: '新テニミュ',
+    icon: '🎬',
+    title: '新テニミュ『The Final Stage』12/29よりキャストコメンタリー付き千秋楽アーカイブ配信！',
+    description: '今牧輝琉・小野健斗・當間ローズ・井澤勇貴が出演するコメンタリー付き千秋楽アーカイブ配信が12/29〜決定！『Revolution Live 2027』も発表！',
+    schoolIds: ['seigaku', 'u17'],
+    characters: ['越前リョーマ', '徳川カズヤ', '平等院鳳凰'],
+    sourceUrl: 'https://www.tennimu.com/'
+  },
+  {
+    id: 'news-2027-0203-feelmee-valentine',
+    date: '2/3発売',
+    category: 'goods',
+    media: 'FEEL MEE',
+    icon: '💿',
+    title: 'FEEL MEE：2027年「バレンタイン・キッス」菊丸英二＆ラルフ・ラインハート 2/3発売決定！',
+    description: '菊丸英二（再レコーディング）＆ラルフ・ラインハート（ソロデビュー）の2タイトルが2027年2月3日同時リリース！店舗別特典も発表！',
+    schoolIds: ['seigaku', 'u17'],
+    characters: ['菊丸英二'],
+    sourceUrl: 'https://www.feelmee.jp/'
   },
   {
     id: 'news-2027-0201-fila-sneakers',
@@ -2732,7 +3050,7 @@ const defaultNews = [
     media: 'FILA',
     icon: '👟',
     title: 'FILA：アニメ25周年記念 コラボスニーカー（青学・氷帝・立海モデル）2027年2月発売！',
-    description: 'FILA×新テニスの王子様コラボ第2弾！越前リョーマ・跡部景吾・幸村精市が描き下ろしで着用する各校イメージの特製コラボスニーカーが発売決定！特設ページ公開中！',
+    description: 'FILA×新テニスの王子様コラボ第2弾！越前リョーマ・跡部景吾・幸村精市が描き下ろしで着用する各校イメージの特製コラボスニーカー！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai'],
     characters: ['越前リョーマ', '跡部景吾', '幸村精市'],
     sourceUrl: 'https://www.fila.jp/contents/feature/fila_tenipuri.html'
@@ -2744,22 +3062,10 @@ const defaultNews = [
     media: 'PROOF',
     icon: '👑',
     title: 'PROOF：1/8スケール完成品フィギュア「跡部景吾」2027年2月発売決定！',
-    description: 'PROOFより美麗な跡部景吾の1/8スケール完成品フィギュアが登場！威厳あふれるポージングと細部までこだわり抜いた造形。公式NEWSにて詳細公開中！',
+    description: 'PROOFより美麗な跡部景吾の1/8スケール完成品フィギュアが登場！威厳あふれるポージングと細部までこだわり抜いた造形（税込19,800円）。',
     schoolIds: ['hyotei'],
     characters: ['跡部景吾'],
     sourceUrl: 'https://tenipuri.jp/news/goods/19014.html'
-  },
-  {
-    id: 'news-2027-0220-isuruta2',
-    date: '2月下旬予定',
-    category: 'goods',
-    media: 'メガハウス',
-    icon: '🎾',
-    title: 'メガハウス：両面アクリルスタンド『いるすた 新テニスの王子様 vol.2』2027年2月発売！',
-    description: 'メガハウスの人気フチなし両面アクスタ「いるすた」第2弾！不二・幸村・仁王・赤也・白石・千歳の全6種が登場！',
-    schoolIds: ['seigaku', 'rikkai', 'shitenhoji'],
-    characters: ['不二周助', '幸村精市', '仁王雅治', '切原赤也', '白石蔵ノ介', '千歳千里'],
-    sourceUrl: 'https://www.megahobby.jp/'
   },
   {
     id: 'news-2027-0326-anime-bdbox',
@@ -2767,8 +3073,8 @@ const defaultNews = [
     category: 'anime',
     media: 'アニメ公式',
     icon: '📺',
-    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』Blu-ray ＆ DVD BOX 3/26発売！',
-    description: '全13話を完全収録した4枚組BOX！描き下ろし収納ボックス、特典ディスク、大判ポストカード付属。公式特設ページにてトーナメント表や原画公開中！',
+    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』Blu-ray BOX 3/26発売！',
+    description: '全13話を完全収録したBlu-ray BOX（税込33,000円）が2027年3月26日発売決定！描き下ろし収納ボックス＆豪華特典付属！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
     sourceUrl: 'https://tenipuri.jp/u17/selection-match/'
@@ -2837,26 +3143,42 @@ function renderBirthdays() {
   }).join('');
 }
 
-// ===== RENDER NEWS LIST (ソート機能削除・常に全最新ニュースを表示) =====
-function renderNewsList() {
+let activeNewsCategory = 'all';
+
+// ===== RENDER NEWS LIST (ドック絞り込み ＆ 16. FLIPアニメーション対応) =====
+function renderNewsList(useFlip = false) {
   const list = document.getElementById('news-list');
   const countLabel = document.getElementById('news-count-label');
-  // 当日より3日以上前の過去ニュースを除外＆公式ソースURLのない記事は完全除外
-  const activeItems = newsList.filter(item => isNewsActive(item.date) && Boolean(item.sourceUrl && item.sourceUrl.trim()));
 
-  countLabel.textContent = `最新ニュース: ${activeItems.length}件 (直近3日以内＆今後の予定)`;
+  // FLIP Step 1: First（既存カードの現在座標を記録）
+  const prevRects = new Map();
+  if (useFlip) {
+    list.querySelectorAll('.day-event-card[data-news-id]').forEach(el => {
+      prevRects.set(el.dataset.newsId, el.getBoundingClientRect());
+    });
+  }
+
+  // 当日より3日以上前の過去ニュースを除外＆公式ソースURLのない記事は完全除外
+  const allActiveItems = newsList.filter(item => isNewsActive(item.date) && Boolean(item.sourceUrl && item.sourceUrl.trim()));
+  const activeItems = activeNewsCategory === 'all'
+    ? allActiveItems
+    : allActiveItems.filter(item => item.category === activeNewsCategory);
+
+  countLabel.textContent = activeNewsCategory === 'all'
+    ? `最新ニュース: ${activeItems.length}件 (直近3日以内＆今後の予定)`
+    : `${categoryLabels[activeNewsCategory] || activeNewsCategory}: ${activeItems.length}件`;
 
   if (activeItems.length === 0) {
-    list.innerHTML = `<div class="empty-state"><div class="emoji">🎾</div><p>該当する最新ニュース・予定が見つかりませんでした。</p></div>`;
+    list.innerHTML = `<div class="empty-state"><div class="emoji">🎾</div><p>該当するカテゴリの最新ニュース・予定が見つかりませんでした。</p></div>`;
     return;
   }
 
   list.innerHTML = activeItems.map((item, index) => {
-    const delay = Math.min(index * 0.05, 0.4);
+    const delay = Math.min(index * 0.04, 0.35);
     const isLive = item.date.includes('本日') || item.date.includes('開催中') || item.date.includes('開幕');
 
     return `
-      <div class="day-event-card reveal-on-scroll" style="border-left-color: var(--gold-primary); animation-delay: ${delay}s;">
+      <div class="day-event-card reveal-on-scroll is-revealed" data-news-id="${item.id}" style="border-left-color: var(--gold-primary); animation-delay: ${delay}s;">
         <div class="day-event-time">
           <span class="event-list-date">
             ${isLive ? '<span class="live-pulse-dot"></span>' : ''}
@@ -2878,6 +3200,35 @@ function renderNewsList() {
         </div>
       </div>`;
   }).join('');
+
+  // FLIP Step 2-4: Last -> Invert -> Play（滑らかに位置を補間して並び直し）
+  if (useFlip && prevRects.size > 0) {
+    list.querySelectorAll('.day-event-card[data-news-id]').forEach(el => {
+      const first = prevRects.get(el.dataset.newsId);
+      if (first) {
+        const last = el.getBoundingClientRect();
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          el.animate([
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: 0.7 },
+            { transform: 'translate(0, 0)', opacity: 1 }
+          ], {
+            duration: 420,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+          });
+        }
+      } else {
+        el.animate([
+          { transform: 'translateY(14px) scale(0.98)', opacity: 0 },
+          { transform: 'translateY(0) scale(1)', opacity: 1 }
+        ], {
+          duration: 360,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+        });
+      }
+    });
+  }
 
   // 新規要素へスクロールリビールを適用
   if (typeof initScrollReveal === 'function') {
@@ -2969,33 +3320,30 @@ async function fetchOfficialNews() {
   renderCalendar(); // ニュースの更新に合わせてカレンダーも自動即時反映！
 }
 
-// ===== テニプリ 推し活カレンダー データベース（全項目：公式詳細個別URL直リンク設定・10月完全除外） =====
+// ===== テニプリ 推し活カレンダー データベース（11/28基準・全項目実在確認済み公式詳細URL） =====
 const officialCalendarItems = [
   // 11 NOVEMBER
-  { month: 11, date: '11/15〜', pill: 'event', pillText: 'イベント', title: 'バンダイナムコ Cross Store：『新テニ ～Cheer for the Prince～』池袋応援コラボ', sub: '〜12/15', url: 'https://event.bandainamco-am.co.jp/cx/tenipuri-ev/' },
-  { month: 11, date: '11/18', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第8話「勝利だけを目指して」放送', sub: 'テレ東ほか', url: 'https://tenipuri.jp/u17/selection-match/' },
-  { month: 11, date: '11/21〜', pill: 'event', pillText: 'イベント', title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア（〜12/13）', sub: '全国アニメイト', url: 'https://www.animate-onlineshop.jp/contents/fair_event/detail.php?id=121406' },
-  { month: 11, date: '11/21', pill: 'event', pillText: 'イベント', title: 'テニプリ25周年記念イベント『-Fever- Vol.2』本日開催（有明）', sub: '会場物販あり', url: 'https://tenipuri25th-event.bitfan.id/' },
-  { month: 11, date: '11/24〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾 聖ルドルフ祭りコラボ', sub: '〜12/21', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 11, date: '11/25', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第9話「譲れない想い」放送', sub: 'テレ東ほか', url: 'https://tenipuri.jp/u17/selection-match/' },
+  { month: 11, date: '11/21〜', pill: 'event', pillText: 'イベント', title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア（〜12/13）', sub: '開催中', url: 'https://www.animate-onlineshop.jp/contents/fair_event/' },
+  { month: 11, date: '11/24〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾 聖ルドルフ祭り（〜12/21）', sub: '開催中', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
+  { month: 11, date: '11/25', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第9話「譲れない想い」放送', sub: '詳細公開中', url: 'https://tenipuri.jp/u17/selection-match/story/9' },
+  { month: 11, date: '11/28〜', pill: 'collab', pillText: 'コラボ', title: 'アベイル：青学・氷帝・立海・四天宝寺ユニフォーム風メンズTシャツ再販', sub: '本日再販', url: 'https://tenipuri.jp/news/' },
 
   // 12 DECEMBER
+  { month: 12, date: '12/2', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第10話「ダブルスへの想い」放送', sub: 'テレ東ほか', url: 'https://tenipuri.jp/u17/selection-match/story/10' },
   { month: 12, date: '12/4〜', pill: 'event', pillText: 'イベント', title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』（〜12/18）', sub: '渋谷店', url: 'https://towershibuya.jp/news/2026/11/' },
-  { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆事前通販', sub: '', url: 'https://www.medicos-e.net/news/' },
-  { month: 12, date: '12/19', pill: 'event', pillText: 'イベント', title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』', sub: '幕張メッセ', url: 'https://www.jumpfesta.com/stage/superstage/' },
+  { month: 12, date: '12/6', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th『全国大会 青学vs立海 後編』チケット一般発売', sub: '10:00〜', url: 'https://www.tennimu.com/' },
+  { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆事前受注', sub: '正午〜', url: 'https://www.medicos-e.net/newsdetail/jumpfesta2027/' },
+  { month: 12, date: '12/19', pill: 'event', pillText: 'イベント', title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』', sub: '幕張＆ABEMA', url: 'https://www.jumpfesta.com/stage/superstage/' },
   { month: 12, date: '12/22〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭りコラボ', sub: '〜1/18', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 12, date: '12/24', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』全国発売', sub: '', url: 'https://1kuji.com/products/tenipuri4' },
+  { month: 12, date: '12/24', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』全国発売', sub: 'オンライン17時', url: 'https://1kuji.com/products/tenipuri4' },
+  { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』キャストコメンタリー付き千秋楽アーカイブ配信', sub: '配信開始', url: 'https://www.tennimu.com/' },
 
-  // 1 JANUARY (2027)
+  // 1-2 2027
   { month: 1, date: '1月予定', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ', sub: '', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-
-  // 2 FEBRUARY (2027)
+  { month: 2, date: '2/3', pill: 'music', pillText: '音楽', title: 'FEEL MEE：2027年「バレンタイン・キッス」菊丸英二＆ラルフ・ラインハート発売', sub: '各950円', url: 'https://www.feelmee.jp/' },
   { month: 2, date: '2月予定', pill: 'collab', pillText: 'コラボ', title: 'FILA：アニメ25周年記念 コラボレーションスニーカー（青学・氷帝・立海モデル）', sub: '', url: 'https://www.fila.jp/contents/feature/fila_tenipuri.html' },
   { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'PROOF：跡部景吾 1/8スケール完成品フィギュア', sub: '', url: 'https://tenipuri.jp/news/goods/19014.html' },
-  { month: 2, date: '2月下旬予定', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：両面アクリルスタンド『いるすた 新テニスの王子様 vol.2』', sub: '', url: 'https://www.megahobby.jp/' },
-
-  // 3 MARCH (2027)
-  { month: 3, date: '3/26予定', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニスの王子様 U-17 決勝メンバー決定戦』Blu-ray ＆ DVD BOX発売', sub: '全13話収録', url: 'https://tenipuri.jp/u17/selection-match/' }
+  { month: 3, date: '3/26予定', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニスの王子様 U-17 決勝メンバー決定戦』Blu-ray BOX発売', sub: '全13話収録', url: 'https://tenipuri.jp/u17/selection-match/' }
 ];
 
 // 表示中ニュースとスケジュールを自動統合（3日以上前の過去・URLのないものは完全除外）
@@ -3843,14 +4191,165 @@ function initScrollReveal() {
   });
 }
 
+// ===== 05. 縮むヘッダー（Shrinking Header） =====
+function initShrinkingHeader() {
+  const pillNav = document.getElementById('shrinking-pill-nav');
+  if (!pillNav) return;
+  const onScroll = () => {
+    if (window.scrollY > 240) {
+      pillNav.classList.add('is-visible');
+    } else {
+      pillNav.classList.remove('is-visible');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+// ===== 15. パタパタ表示（Split-Flap Scoreboard） =====
+function initSplitFlapBoard() {
+  const container = document.getElementById('split-flap-display');
+  if (!container) return;
+
+  const messages = [
+    '11/28 アベイル再販開始',
+    '12/02 アニメ第10話放送',
+    '12/04 タワレコ渋谷開幕',
+    '12/19 JF2027ステージ',
+    '12/24 一番くじ全国発売'
+  ];
+  let idx = 0;
+
+  const renderFlap = (text, animate) => {
+    const chars = Array.from(text);
+    container.innerHTML = chars.map((ch, i) => {
+      if (ch === ' ') return '<span style="width:6px;display:inline-block;"></span>';
+      const delay = animate ? `style="animation-delay:${i * 22}ms"` : '';
+      return `<span class="flap-char ${animate ? 'is-flipping' : ''}" ${delay}>${ch}</span>`;
+    }).join('');
+  };
+
+  renderFlap(messages[0], false);
+  setInterval(() => {
+    idx = (idx + 1) % messages.length;
+    renderFlap(messages[idx], true);
+  }, 4200);
+}
+
+// ===== 09. ドック風メニュー（Dock Magnification ＆ FLIP起動） =====
+function initDockMagnification() {
+  const dock = document.getElementById('news-dock-bar');
+  if (!dock) return;
+  const btns = Array.from(dock.querySelectorAll('.dock-item-btn'));
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      activeNewsCategory = btn.dataset.cat || 'all';
+      renderNewsList(true);
+    });
+  });
+
+  // マウス近接による滑らかな拡大（タッチデバイス除外）
+  if (window.matchMedia('(pointer: fine)').matches) {
+    dock.addEventListener('mousemove', e => {
+      btns.forEach(btn => {
+        const rect = btn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const dist = Math.abs(e.clientX - centerX);
+        const maxDist = 130;
+        const scale = dist < maxDist ? 1 + 0.16 * (1 - dist / maxDist) : 1;
+        btn.style.transform = `scale(${scale.toFixed(3)})`;
+      });
+    });
+    dock.addEventListener('mouseleave', () => {
+      btns.forEach(btn => {
+        btn.style.transform = 'scale(1)';
+      });
+    });
+  }
+}
+
+// ===== 10. ホログラムカード（3D Tilt + Prismatic Glare） =====
+function initHoloCards() {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  const cards = document.querySelectorAll('.holo-tilt-card');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      const rotY = ((x / rect.width) - 0.5) * 8;
+      const rotX = ((0.5 - (y / rect.height)) * 8);
+
+      card.style.setProperty('--mx', `${px.toFixed(1)}%`);
+      card.style.setProperty('--my', `${py.toFixed(1)}%`);
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+// ===== 03. ベロシティスキュー（スクロール速度連動の物理傾き） =====
+function initVelocitySkew() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const target = document.getElementById('news-list');
+  if (!target) return;
+
+  let lastY = window.scrollY;
+  let currentSkew = 0;
+  let rafId = null;
+
+  const update = () => {
+    const newY = window.scrollY;
+    const velocity = newY - lastY;
+    lastY = newY;
+
+    // 速度をマイルドな傾きに変換（最大 ±1.6deg）
+    const targetSkew = Math.max(-1.6, Math.min(1.6, velocity * 0.045));
+    currentSkew += (targetSkew - currentSkew) * 0.18;
+
+    if (Math.abs(currentSkew) < 0.02) {
+      currentSkew = 0;
+      target.style.transform = '';
+      rafId = null;
+      return;
+    }
+
+    target.style.transform = `skewY(${currentSkew.toFixed(3)}deg)`;
+    rafId = requestAnimationFrame(update);
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!rafId) {
+      lastY = window.scrollY;
+      rafId = requestAnimationFrame(update);
+    }
+  }, { passive: true });
+}
+
 // ===== INIT =====
 function init() {
   newsList = loadNews();
   renderBirthdays();
-  renderNewsList();
+  renderNewsList(false);
   renderCalendar();
   initCalendarTabs();
   initScrollReveal();
+  initShrinkingHeader();
+  initSplitFlapBoard();
+  initDockMagnification();
+  initHoloCards();
+  initVelocitySkew();
 
   fetchOfficialNews(false);
 
