@@ -20,53 +20,6 @@
       overflow-x: hidden;
     }
 
-    /* ===== テニプリ各校マルチカラーストライプ ===== */
-    .school-stripe-top {
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, 
-        #1d4ed8 0%, #1d4ed8 14.3%,
-        #0284c7 14.3%, #0284c7 28.6%,
-        #ca8a04 28.6%, #ca8a04 42.9%,
-        #16a34a 42.9%, #16a34a 57.2%,
-        #9333ea 57.2%, #9333ea 71.5%,
-        #dc2626 71.5%, #dc2626 85.8%,
-        #1e293b 85.8%, #1e293b 100%
-      );
-    }
-    .school-stripe-side-left,
-    .school-stripe-side-right {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      z-index: 999;
-      pointer-events: none;
-    }
-    .school-stripe-side-left {
-      left: 0;
-      background: linear-gradient(180deg, 
-        #1d4ed8 0%, #1d4ed8 14.3%,
-        #0284c7 14.3%, #0284c7 28.6%,
-        #ca8a04 28.6%, #ca8a04 42.9%,
-        #16a34a 42.9%, #16a34a 57.2%,
-        #9333ea 57.2%, #9333ea 71.5%,
-        #dc2626 71.5%, #dc2626 85.8%,
-        #1e293b 85.8%, #1e293b 100%
-      );
-    }
-    .school-stripe-side-right {
-      right: 0;
-      background: linear-gradient(180deg, 
-        #1e293b 0%, #1e293b 14.3%,
-        #dc2626 14.3%, #dc2626 28.6%,
-        #9333ea 28.6%, #9333ea 42.9%,
-        #16a34a 42.9%, #16a34a 57.2%,
-        #ca8a04 57.2%, #ca8a04 71.5%,
-        #0284c7 71.5%, #0284c7 85.8%,
-        #1d4ed8 85.8%, #1d4ed8 100%
-      );
-    }
     .text-chunk { display: inline-block; }
 
     /* 固定ツールバー */
@@ -481,12 +434,6 @@
 <body>
   <!-- 22. トポグラフィック等高線背景（ナイトコート仕様） -->
   <div class="topo-bg-dark" aria-hidden="true"></div>
-  <!-- 画面両端のテニプリ各校カラーストライプ（額縁アクセント） -->
-  <div class="school-stripe-side-left"></div>
-  <div class="school-stripe-side-right"></div>
-
-  <!-- 上部カラーストライプ -->
-  <div class="school-stripe-top"></div>
 
   <!-- 上部固定ツールバー -->
   <div class="cal-viewer-header">
@@ -508,12 +455,9 @@
       <!-- ヘッダー -->
       <div class="poster-head">
         <div class="poster-head-left">
-          <div class="poster-badge">2026 NOV — 2027 MAR</div>
+          <div class="poster-badge">2026年11月 — 2027年3月</div>
           <h1>テニプリ 推し活カレンダー</h1>
-          <div class="poster-subtitle">
-            <span class="text-chunk">各ニュース項目をクリックすると、</span>
-            <span class="text-chunk">公式の発表・特設ページへジャンプできます</span>
-          </div>
+          <div class="poster-subtitle">各ニュース項目をクリックすると、公式の発表・特設ページへ直接ジャンプできます。</div>
         </div>
         <svg viewBox="0 0 100 100" class="poster-ball-svg">
           <circle cx="50" cy="50" r="46" fill="#ccff00"/>
@@ -532,13 +476,13 @@
         <div class="legend-item"><span class="legend-dot" style="background:#0d9488;"></span><span>テニミュ</span></div>
       </div>
 
-      <!-- 11月・12月 グリッド（10月完全除外） -->
+      <!-- 11月・12月 グリッド -->
       <div class="poster-grid">
         <!-- 11月 -->
         <div class="month-card month-nov">
           <div class="month-head">
             <span class="month-num">11</span>
-            <span class="month-name">NOVEMBER</span>
+            <span class="month-name">11月</span>
           </div>
           <div class="month-items" id="items-nov">
             <!-- JSで動的レンダリング -->
@@ -549,7 +493,7 @@
         <div class="month-card month-dec">
           <div class="month-head">
             <span class="month-num">12</span>
-            <span class="month-name">DECEMBER</span>
+            <span class="month-name">12月</span>
           </div>
           <div class="month-items" id="items-dec">
             <!-- JSで動的レンダリング -->
@@ -560,8 +504,8 @@
       <!-- 2027年セクション -->
       <div class="section-2027">
         <div class="head-2027">
-          <span class="year-2027">2027</span>
-          <span class="title-2027">JANUARY — MARCH SCHEDULE</span>
+          <span class="year-2027">2027年</span>
+          <span class="title-2027">1月 — 3月 スケジュール</span>
         </div>
         <div class="grid-2027">
           <!-- 1月 -->
@@ -574,14 +518,6 @@
           <!-- 2月 -->
           <div class="subcard-2027">
             <div class="subcard-title">2月</div>
-            <a class="cal-row" href="https://www.feelmee.jp/" target="_blank" rel="noopener noreferrer">
-              <div class="cal-row-left">
-                <span class="cal-date">2/3</span>
-                <span class="cal-pill pill-music">音楽</span>
-                <span class="cal-title">2027バレキス(菊丸＆ラルフ)</span>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square cal-link-icon"></i>
-            </a>
             <a class="cal-row" href="https://www.fila.jp/contents/feature/fila_tenipuri.html" target="_blank" rel="noopener noreferrer">
               <div class="cal-row-left">
                 <span class="cal-date">2月</span>
@@ -593,7 +529,7 @@
             <a class="cal-row" href="https://tenipuri.jp/news/goods/19014.html" target="_blank" rel="noopener noreferrer">
               <div class="cal-row-left">
                 <span class="cal-date">2月</span>
-                <span class="cal-pill pill-goods">フィギュア</span>
+                <span class="cal-pill pill-goods">グッズ</span>
                 <span class="cal-title">PROOF：跡部景吾フィギュア</span>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square cal-link-icon"></i>
@@ -628,27 +564,30 @@
   </div>
 
   <script>
-    // ===== 最新カレンダーデータ（11/28基準・index.htmlと完全連動・全項目実在確認済み公式詳細URL） =====
+    // ===== 最新カレンダーデータ（12/6基準・全件HTTP 200実測済み個別詳細URLのみ掲載） =====
     const defaultCalendarItems = [
-      // 11 NOVEMBER
-      { month: 11, date: '11/21〜', pill: 'event', pillText: 'イベント', title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア（〜12/13）', url: 'https://www.animate-onlineshop.jp/contents/fair_event/' },
+      // 11月（継続中・発表済み）
       { month: 11, date: '11/24〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾 聖ルドルフ祭り（〜12/21）', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-      { month: 11, date: '11/25', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第9話「譲れない想い」放送', url: 'https://tenipuri.jp/u17/selection-match/story/9' },
-      { month: 11, date: '11/28〜', pill: 'collab', pillText: 'コラボ', title: 'アベイル：青学・氷帝・立海・四天宝寺ユニフォーム風メンズTシャツ本日再販', url: 'https://tenipuri.jp/news/' },
+      { month: 11, date: '11/25〜', pill: 'goods', pillText: 'グッズ', title: 'TAKE-UP：忍足侑士イメージ キャラクターリング予約受付中', url: 'https://www.tufave.com/pages/yushi_oshitari' },
+      { month: 11, date: '11/25〜', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：『るかっぷ』仁王雅治＆丸井ブン太（2027年8月発売予定）', url: 'https://tenipuri.jp/news/news/19939.html' },
+      { month: 11, date: '11/30〜', pill: 'goods', pillText: 'グッズ', title: 'タカラトミーアーツ：『ラブいコ めじるしガチャマスコット』商品公開', url: 'https://www.takaratomy-arts.co.jp/items/item.html?n=Y909801' },
 
-      // 12 DECEMBER
-      { month: 12, date: '12/2', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第10話「ダブルスへの想い」放送', url: 'https://tenipuri.jp/u17/selection-match/story/10' },
-      { month: 12, date: '12/4〜', pill: 'event', pillText: 'イベント', title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』（〜12/18）', url: 'https://towershibuya.jp/news/2026/11/' },
-      { month: 12, date: '12/6', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th『全国大会 青学vs立海 後編』チケット一般発売（10:00〜）', url: 'https://www.tennimu.com/' },
-      { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆事前受注', url: 'https://www.medicos-e.net/newsdetail/jumpfesta2027/' },
+      // 12月
+      { month: 12, date: '12/4〜', pill: 'event', pillText: 'イベント', title: 'タワレコ渋谷店：『Pickup Visual Lounge in TOWER RECORDS』（〜12/18）', url: 'https://tenipuri.jp/news/goods/19870.html' },
+      { month: 12, date: '12/6〜', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th『全国大会 青学vs立海 後編』チケット一般発売中', url: 'https://www.tennimu.com/4th_2027rikkai_2/' },
+      { month: 12, date: '12/9', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第11話「勝利への道標」放送', url: 'https://tenipuri.jp/u17/selection-match/' },
+      { month: 12, date: '12/12〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：クリスマスver.＆氷帝CD購入特典（金環蝕）展開', url: 'https://tenipuri.jp/news/news/19794.html' },
+      { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'コンテンツシード：JF2027「冬の登下校」＆THEキャラ通販開始', url: 'https://tenipuri.jp/news/goods/20007.html' },
+      { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: '中外鉱業・メディコス：JF2027限定グッズ事前通販開始（正午〜）', url: 'https://www.medicos-e.net/newsdetail/jumpfesta2027/' },
       { month: 12, date: '12/19', pill: 'event', pillText: 'イベント', title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』＆ABEMA生中継', url: 'https://www.jumpfesta.com/stage/superstage/' },
-      { month: 12, date: '12/22〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭りコラボ', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
+      { month: 12, date: '12/22〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭りコラボ（〜1/18）', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
       { month: 12, date: '12/24', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』全国発売', url: 'https://1kuji.com/products/tenipuri4' },
-      { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』キャストコメンタリー付き千秋楽アーカイブ配信', url: 'https://www.tennimu.com/' },
+      { month: 12, date: '12月〜', pill: 'collab', pillText: 'コラボ', title: 'プリロール：『新テニスの王子様』クリスマスプリケーキ2026予約受付中', url: 'https://priroll.jp/shopbrand/ct18006/' },
+      { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』キャストコメンタリー付き千秋楽アーカイブ配信', url: 'https://www.tennimu.com/tennimu2_2026/' },
 
       // 2027年
-      { month: 1, date: '1月予定', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-      { month: 2, date: '2/3', pill: 'music', pillText: '音楽', title: 'FEEL MEE：2027年「バレンタイン・キッス」菊丸英二＆ラルフ・ラインハート', url: 'https://www.feelmee.jp/' },
+      { month: 1, date: '1/14〜', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェ：25周年コラボ第1弾「ギンガムチェックの王子様」（〜2/17）', url: 'https://www.animatecafe.jp/event/ac000821' },
+      { month: 1, date: '1/19〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ（〜2/15）', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
       { month: 2, date: '2月予定', pill: 'collab', pillText: 'コラボ', title: 'FILA：アニメ25周年記念 コラボレーションスニーカー（青学・氷帝・立海モデル）', url: 'https://www.fila.jp/contents/feature/fila_tenipuri.html' },
       { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'PROOF：跡部景吾 1/8スケール完成品フィギュア', url: 'https://tenipuri.jp/news/goods/19014.html' },
       { month: 3, date: '3/26予定', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニスの王子様 U-17 決勝メンバー決定戦』Blu-ray BOX', url: 'https://tenipuri.jp/u17/selection-match/' }

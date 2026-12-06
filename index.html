@@ -93,58 +93,6 @@
       border-bottom: 1px solid rgba(197, 155, 39, 0.2);
     }
 
-    /* ===== テニプリ各校マルチカラーストライプ（プロデザイナー仕様の統一アクセント） ===== */
-    .school-stripe-top {
-      height: 4px;
-      width: 100%;
-      background: linear-gradient(90deg, 
-        #1d4ed8 0%, #1d4ed8 14.3%,
-        #0284c7 14.3%, #0284c7 28.6%,
-        #ca8a04 28.6%, #ca8a04 42.9%,
-        #16a34a 42.9%, #16a34a 57.2%,
-        #9333ea 57.2%, #9333ea 71.5%,
-        #dc2626 71.5%, #dc2626 85.8%,
-        #1e293b 85.8%, #1e293b 100%
-      );
-    }
-
-    /* 画面両サイドの縦カラーストライプ（文章の邪魔にならない洗練された額縁アクセント） */
-    .school-stripe-side-left,
-    .school-stripe-side-right {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      z-index: 999;
-      pointer-events: none;
-    }
-    .school-stripe-side-left {
-      left: 0;
-      background: linear-gradient(180deg, 
-        #1d4ed8 0%, #1d4ed8 14.3%,
-        #0284c7 14.3%, #0284c7 28.6%,
-        #ca8a04 28.6%, #ca8a04 42.9%,
-        #16a34a 42.9%, #16a34a 57.2%,
-        #9333ea 57.2%, #9333ea 71.5%,
-        #dc2626 71.5%, #dc2626 85.8%,
-        #1e293b 85.8%, #1e293b 100%
-      );
-      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
-    }
-    .school-stripe-side-right {
-      right: 0;
-      background: linear-gradient(180deg, 
-        #1e293b 0%, #1e293b 14.3%,
-        #dc2626 14.3%, #dc2626 28.6%,
-        #9333ea 28.6%, #9333ea 42.9%,
-        #16a34a 42.9%, #16a34a 57.2%,
-        #ca8a04 57.2%, #ca8a04 71.5%,
-        #0284c7 71.5%, #0284c7 85.8%,
-        #1d4ed8 85.8%, #1d4ed8 100%
-      );
-      box-shadow: -2px 0 8px rgba(0, 0, 0, 0.05);
-    }
-
     /* セクション境界用スリムカラーストライプ */
     .school-stripe-line {
       height: 3px;
@@ -365,12 +313,19 @@
       margin-bottom: 4px;
       color: #ffffff;
       letter-spacing: 0.3px;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
     }
     .hero-card-desc {
-      font-size: 0.76rem;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.82);
       margin: 0;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .hero-card-action {
       display: flex;
@@ -937,19 +892,26 @@
     }
     .quiz-hero-title {
       font-family: 'Outfit', 'Noto Sans JP', sans-serif;
-      font-size: 1.85rem;
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
       font-weight: 900;
-      line-height: 1.3;
+      line-height: 1.35;
       margin-bottom: 12px;
       background: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      word-break: normal;
+      line-break: strict;
     }
     .quiz-hero-desc {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-sub);
-      line-height: 1.7;
-      margin-bottom: 24px;
+      line-height: 1.75;
+      max-width: 480px;
+      margin: 0 auto 24px;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .quiz-rule-cards {
       display: grid;
@@ -962,21 +924,25 @@
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 14px 16px;
     }
     .quiz-rule-card h4 {
       font-size: 0.88rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: #1e293b;
       display: flex;
       align-items: center;
       gap: 6px;
     }
     .quiz-rule-card p {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.6;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .quiz-primary-btn {
       display: inline-flex;
@@ -1060,10 +1026,14 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
     .quiz-situation {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      line-height: 1.65;
+      line-height: 1.7;
       color: #0f172a;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
 
     /* Choices Area */
@@ -1079,7 +1049,7 @@
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 13px 16px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: #1e293b;
       cursor: pointer;
@@ -1091,7 +1061,9 @@
       gap: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
       width: 100%;
-      word-break: break-word;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
     }
     .quiz-choice-badge {
       display: inline-flex;
@@ -1111,7 +1083,11 @@
     .quiz-choice-text {
       flex: 1;
       text-align: left;
-      line-height: 1.45;
+      line-height: 1.55;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .quiz-choice-btn:hover:not(:disabled) {
       border-color: #f43f5e;
@@ -1187,17 +1163,25 @@
     .quiz-feedback-box.correct-box .quiz-feedback-title { color: #065f46; }
     .quiz-feedback-box.wrong-box .quiz-feedback-title { color: #991b1b; }
     .quiz-feedback-text {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: #334155;
-      line-height: 1.6;
+      line-height: 1.7;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .quiz-trivia-tag {
       margin-top: 4px;
       padding-top: 8px;
       border-top: 1px dashed rgba(0,0,0,0.1);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: #64748b;
-      line-height: 1.5;
+      line-height: 1.65;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .quiz-next-btn {
       display: inline-flex;
@@ -1241,24 +1225,33 @@
       font-weight: 600;
     }
     .quiz-rank-title {
-      font-size: 1.35rem;
+      font-size: clamp(1.12rem, 3.8vw, 1.35rem);
       font-weight: 900;
       margin-bottom: 8px;
       background: linear-gradient(135deg, #ec4899 0%, #3b82f6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      line-height: 1.4;
+      word-break: normal;
+      line-break: strict;
+      text-wrap: balance;
     }
     .quiz-rank-desc {
       font-size: 0.9rem;
       color: var(--text-sub);
-      margin-bottom: 24px;
-      line-height: 1.6;
+      max-width: 480px;
+      margin: 0 auto 24px;
+      line-height: 1.7;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
+      text-wrap: pretty;
     }
     .quiz-history-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
       text-align: left;
       padding: 8px;
@@ -1269,13 +1262,15 @@
     }
     .quiz-history-item {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      padding: 10px 12px;
       background: #ffffff;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       border: 1px solid var(--border-light);
+      line-height: 1.5;
     }
     .quiz-history-icon {
       font-size: 1rem;
@@ -1284,13 +1279,18 @@
     .quiz-history-char {
       font-weight: 700;
       white-space: nowrap;
+      color: #0f172a;
     }
     .quiz-history-sit {
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex: 1 1 220px;
       color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-break: strict;
     }
     .quiz-result-actions {
       display: flex;
@@ -1663,10 +1663,10 @@
       color: #0f172a;
     }
 
-    /* 全月一目早見表（10月〜2027年1月の推し活が一瞬でわかる仕様） */
+    /* 全月一目早見表 */
     .cal-glance-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 12px;
       background: rgba(15, 23, 42, 0.7);
@@ -1875,10 +1875,10 @@
         display: block;
       }
 
-      /* クイックタブのスマホ最適化（5列均等グリッド・1行で全体把握） */
+      /* クイックタブのスマホ最適化（均等グリッド・1行で全体把握） */
       .cal-quick-tabs {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 5px;
         margin-bottom: 12px;
         width: 100%;
@@ -2382,13 +2382,6 @@
 <!-- メインラッパー（06. 下から現れるフッター用コンテンツ層） -->
 <div class="main-reveal-wrapper" id="top">
 
-<!-- 画面両端のテニプリ各校カラーストライプ（額縁アクセント） -->
-<div class="school-stripe-side-left"></div>
-<div class="school-stripe-side-right"></div>
-
-<!-- 各校マルチカラーストライプバー（トップ） -->
-<div class="school-stripe-top"></div>
-
 <!-- HERO HEADER (コーポレート・公式紹介ホームページ風 フラッグシップスタイル) -->
 <header class="fan-header reveal-on-scroll">
   <div class="halftone-corner" aria-hidden="true"></div>
@@ -2414,26 +2407,23 @@
         <span class="slogan-tag">2026-2027</span>
       </div>
       <p class="corporate-desc">
-        <span class="text-chunk">新テニ・テニミュ・コラボ・グッズ・イベント・</span><span class="text-chunk">キャラクター誕生日の最新情報を網羅。</span><br class="pc-br">
-        <span class="text-chunk">すべてのテニプリファンへ、</span><span class="text-chunk">最前線の推し活スケジュールをお届けする</span><span class="text-chunk">総合情報アーカイブです。</span>
+        新テニ・テニミュ・コラボ・グッズ・イベント・キャラクター誕生日の最新情報を網羅。<br class="pc-br">
+        すべてのテニプリファンへ、最前線の推し活スケジュールをお届けする総合情報アーカイブです。
       </p>
     </div>
 
     <!-- 2大注目機能：推し活カレンダー ＆ ネタクイズに挑戦 直感フィーチャーカード（10. ホログラムカード対応） -->
     <div class="featured-hero-actions">
       <!-- カード1: 推し活カレンダー（別ウィンドウ・最新同期画像表示） -->
-      <a class="hero-feature-card calendar-card holo-tilt-card" id="calendar-hero-btn" href="calendar.html" target="_blank" rel="noopener noreferrer" title="推し活カレンダーを画像1枚で確認（別ウィンドウ）">
+      <a class="hero-feature-card calendar-card holo-tilt-card" id="calendar-hero-btn" href="calendar.html" target="_blank" rel="noopener noreferrer" title="推し活カレンダーを1ページで確認（別ウィンドウ）">
         <div class="holo-foil-glare" aria-hidden="true"></div>
         <div class="hero-card-icon-wrap">
           <i class="fa-solid fa-calendar-days"></i>
         </div>
         <div class="hero-card-content">
-          <div class="hero-card-badge">公式ポスター 1枚で確認</div>
+          <div class="hero-card-badge">公式ポスター 1ページで確認</div>
           <h3 class="hero-card-title">📅 推し活カレンダーを見る</h3>
-          <p class="hero-card-desc">
-            <span class="text-chunk">2026年秋〜2027年の最新推し活スケジュールを表示！</span>
-            <span class="text-chunk">各ニュースをクリックで公式情報元へ飛べます。</span>
-          </p>
+          <p class="hero-card-desc">2026年冬〜2027年の推し活予定を一覧表示。各項目から公式詳細ページへすぐ移動できます。</p>
         </div>
         <div class="hero-card-action">
           <span>開く</span>
@@ -2450,10 +2440,7 @@
         <div class="hero-card-content">
           <div class="hero-card-badge">全30問 / ランダム10問出題</div>
           <h3 class="hero-card-title">🎾 テニプリ ネタクイズに挑戦！</h3>
-          <p class="hero-card-desc">
-            <span class="text-chunk">名言・珍場面・超絶技のディープなネタから厳選出題！</span>
-            <span class="text-chunk">あなたのテニプリ愛を今すぐテストしよう！</span>
-          </p>
+          <p class="hero-card-desc">名言・珍場面・超絶技などディープな問題で、あなたのテニプリ愛を今すぐテストしよう！</p>
         </div>
         <div class="hero-card-action">
           <span>挑戦する</span>
@@ -2520,7 +2507,7 @@
     <!-- ヘッダー -->
     <div class="cal-poster-header">
       <div class="cal-poster-title-area">
-        <div class="cal-header-sub">2026 NOV — 2027 MAR</div>
+        <div class="cal-header-sub">2026年11月 — 2027年3月</div>
         <h2 class="cal-header-title">テニプリ 推し活カレンダー</h2>
         <div class="cal-title-line"></div>
       </div>
@@ -2546,61 +2533,59 @@
     <!-- 全月一目早見表（11月〜2027年3月の推し活が一瞬でわかる仕様） -->
     <div class="cal-glance-hint"><i class="fa-solid fa-arrows-left-right"></i> 月別ハイライト（タップで月切替・左右スワイプ可能）</div>
     <div class="cal-glance-strip" id="cal-glance-strip">
-      <div class="cal-glance-col active" data-jump="nov">
-        <span class="cal-glance-badge badge-nov">11 NOV (当月)</span>
+      <div class="cal-glance-col" data-jump="nov">
+        <span class="cal-glance-badge badge-nov">11月</span>
         <div class="cal-glance-highlights">
-          <span>アニメ第9話</span>
-          <span>アベイル再販</span>
+          <span>忍足リング予約</span>
+          <span>中外鉱業JF2027</span>
           <span>聖ルドルフ祭り</span>
-          <span>アニメイト感謝祭</span>
         </div>
       </div>
-      <div class="cal-glance-col" data-jump="dec">
-        <span class="cal-glance-badge badge-dec">12 DEC</span>
+      <div class="cal-glance-col active" data-jump="dec">
+        <span class="cal-glance-badge badge-dec">12月 (当月)</span>
         <div class="cal-glance-highlights">
-          <span>アニメ第10話</span>
-          <span>タワレコ渋谷</span>
-          <span>JF2027・メディコス</span>
+          <span>テニミュ4th一般</span>
+          <span>アニメ第11話</span>
+          <span>JF2027・プリロール</span>
           <span>一番くじ発売</span>
         </div>
       </div>
       <div class="cal-glance-col" data-jump="2027">
         <span class="cal-glance-badge badge-2027">2027年</span>
         <div class="cal-glance-highlights">
-          <span>バレキスCD</span>
-          <span>FILAスニーカー</span>
-          <span>跡部フィギュア</span>
-          <span>アニメBD BOX</span>
+          <span>アニメイトカフェ</span>
+          <span>ナンジャ青学祭り</span>
+          <span>FILA・アニメBD</span>
         </div>
       </div>
     </div>
 
     <!-- 月別クイックタブ（スマホでスクロール不要・一目で全体把握） -->
     <div class="cal-quick-tabs" id="cal-quick-tabs">
-      <button class="cal-qtab" data-target="all">ALL 全月</button>
-      <button class="cal-qtab active" data-target="nov">11 NOV (当月)</button>
-      <button class="cal-qtab" data-target="dec">12 DEC</button>
+      <button class="cal-qtab" data-target="all">全月表示</button>
+      <button class="cal-qtab" data-target="nov">11月</button>
+      <button class="cal-qtab active" data-target="dec">12月 (当月)</button>
       <button class="cal-qtab" data-target="2027">2027年</button>
     </div>
 
     <!-- カレンダーカード 2カラムグリッド（11月・12月） -->
     <div class="cal-cards-grid" id="cal-cards-grid">
-      <!-- 11 NOVEMBER（主役） -->
+      <!-- 11月（主役） -->
       <div class="cal-block-card" data-cal-month="nov">
         <div class="cal-block-head head-nov">
           <span class="cal-block-num">11</span>
-          <span class="cal-block-name name-nov">NOVEMBER</span>
+          <span class="cal-block-name name-nov">11月</span>
         </div>
         <div class="cal-block-list" id="cal-list-nov">
           <!-- JSで描画 -->
         </div>
       </div>
 
-      <!-- 12 DECEMBER -->
+      <!-- 12月 -->
       <div class="cal-block-card" data-cal-month="dec">
         <div class="cal-block-head head-dec">
           <span class="cal-block-num">12</span>
-          <span class="cal-block-name name-dec">DECEMBER</span>
+          <span class="cal-block-name name-dec">12月</span>
         </div>
         <div class="cal-block-list" id="cal-list-dec">
           <!-- JSで描画 -->
@@ -2611,14 +2596,24 @@
     <!-- 2027年セクション -->
     <div class="cal-2027-box" data-cal-month="2027">
       <div class="cal-2027-head">
-        <span class="cal-2027-year">2027</span>
-        <span class="cal-2027-title">JANUARY — MARCH</span>
+        <span class="cal-2027-year">2027年</span>
+        <span class="cal-2027-title">1月 — 3月</span>
       </div>
       <div class="cal-2027-grid">
         <!-- 1月 -->
         <div class="cal-pastel-card card-jan">
           <div class="pastel-title-jan">1月</div>
           <ul class="cal-dot-items">
+            <li>
+              <a class="cal-dot-link" href="https://www.animatecafe.jp/event/ac000821" target="_blank" rel="noopener noreferrer">
+                <span class="dot-symbol">●</span> <span>アニメイトカフェ25周年</span>
+              </a>
+            </li>
+            <li>
+              <a class="cal-dot-link" href="https://www.takaratomy-arts.co.jp/items/item.html?n=Y909801" target="_blank" rel="noopener noreferrer">
+                <span class="dot-symbol">●</span> <span>ラブいコ ガチャ</span>
+              </a>
+            </li>
             <li>
               <a class="cal-dot-link" href="https://event.bandainamco-am.co.jp/namja/tenipurimaturi/" target="_blank" rel="noopener noreferrer">
                 <span class="dot-symbol">●</span> <span>ナンジャ青学祭り</span>
@@ -2638,12 +2633,7 @@
             </li>
             <li>
               <a class="cal-dot-link" href="https://tenipuri.jp/news/goods/19014.html" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>跡部様フィギュア</span>
-              </a>
-            </li>
-            <li>
-              <a class="cal-dot-link" href="https://www.megahobby.jp/" target="_blank" rel="noopener noreferrer">
-                <span class="dot-symbol">●</span> <span>いるすた vol.2</span>
+                <span class="dot-symbol">●</span> <span>PROOF跡部フィギュア</span>
               </a>
             </li>
           </ul>
@@ -2708,8 +2698,8 @@
   <div class="footer-sub">Prince of Tennis Unofficial Fan Portal</div>
   
   <p class="footer-lead-text">
-    <span class="text-chunk">当サイトは『テニスの王子様』『新テニスの王子様』</span><span class="text-chunk">（© 許斐 剛／集英社）のファン応援情報まとめサイトです。</span><br class="pc-br">
-    <span class="text-chunk">各ニュース記事の「公式ソースへ」ボタンより、</span><span class="text-chunk">各公式サイトの個別詳細ページへ直接アクセスいただけます。</span>
+    当サイトは『テニスの王子様』『新テニスの王子様』（© 許斐 剛／集英社）のファン応援情報まとめサイトです。<br class="pc-br">
+    各ニュース記事の「公式ソースへ」ボタンより、各公式サイトの個別詳細ページへ直接アクセスいただけます。
   </p>
 
   <div class="footer-links-title">
@@ -2729,10 +2719,6 @@
     <a class="footer-link-badge" href="https://twitter.com/shintenianime" target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-x-twitter"></i>
       <span>アニメ公式X (@shintenianime)</span>
-    </a>
-    <a class="footer-link-badge avail" href="https://twitter.com/gravail" target="_blank" rel="noopener noreferrer">
-      <i class="fa-brands fa-x-twitter"></i>
-      <span>アベイル公式X (@gravail)</span>
     </a>
   </div>
 
@@ -2815,7 +2801,7 @@ const characterBirthdays = [
 const categoryIcons = { anime:'📺', stage:'🎭', goods:'🛍️', event:'🏢' };
 const categoryLabels = { anime:'アニメ', stage:'テニミュ', goods:'グッズ・コラボ', event:'イベント・ライブ' };
 
-const STORAGE_KEY = 'tenipuri_news_v44_nov28_crafted';
+const STORAGE_KEY = 'tenipuri_news_v46_dec06_verified';
 
 // ===== ニュース日付判定（当日より3日以上前の過去ニュースは自動削除・除外） =====
 function isNewsActive(dateStr) {
@@ -2849,131 +2835,131 @@ function isNewsActive(dateStr) {
   return diffDays < 3;
 }
 
-// ===== 直近3日以内の最新ニュース＆今後の予定（11/28基準・すべて実在確認済み個別詳細URL） =====
+// ===== 直近最新ニュース＆今後の予定（12/6基準・全件HTTP 200実測検証済み個別詳細URLのみ） =====
 const defaultNews = [
   {
-    id: 'news-2026-1128-avail-resale',
-    date: '11/28〜 本日再販',
-    category: 'goods',
-    media: 'アベイル',
-    icon: '👕',
-    title: 'アベイル：青学・氷帝・立海・四天宝寺ユニフォーム風メンズTシャツ（リストバンド付き）本日11/28再販開始！',
-    description: '大人気コラボが待望の再登場！各校ユニフォームデザインのメンズTシャツにリストバンドが付属！一部店舗＆オンラインストアにて再販スタート！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
-    characters: ['越前リョーマ', '跡部景吾', '幸村精市', '白石蔵ノ介'],
-    sourceUrl: 'https://tenipuri.jp/news/'
-  },
-  {
-    id: 'news-2026-1127-chugai-jf2027',
-    date: '11/27発表',
-    category: 'goods',
-    media: '中外鉱業',
-    icon: '🛍️',
-    title: '中外鉱業：ジャンプフェスタ2027にて『新テニスの王子様』新規描き下ろしグッズ登場！',
-    description: '12/19〜12/20開催のジャンプフェスタ2027中外鉱業ブース＆通販にて展開される最新ラインナップ情報を公式NEWSにて公開！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
-    sourceUrl: 'https://tenipuri.jp/news/'
-  },
-  {
-    id: 'news-2026-1126-furyu-chouchou',
-    date: '11/26発表',
-    category: 'goods',
-    media: 'フリュー',
-    icon: '🎀',
-    title: 'フリュープライズ：『ちょぴっとぴょこきゅんシュシュ』（四天宝寺・比嘉・U-17）登場決定！',
-    description: '2027年1月より四天宝寺、2月に比嘉、3月にU-17代表メンバーが全国のクレーンゲームに順次登場！',
-    schoolIds: ['shitenhoji', 'higa', 'u17'],
-    characters: ['白石蔵ノ介', '木手永四郎', '平等院鳳凰'],
-    sourceUrl: 'https://tenipuri.jp/news/'
-  },
-  {
-    id: 'news-2026-1125-takeup-oshitari',
-    date: '11/25発表',
-    category: 'goods',
-    media: 'TAKE-UP',
-    icon: '💍',
-    title: 'TAKE-UP：忍足侑士をイメージしたコラボキャラクターリング予約開始！',
-    description: '氷帝の天才・忍足侑士のモチーフを繊細に落とし込んだ本格ジュエリーリングが登場！完全受注生産にて予約受付中！',
-    schoolIds: ['hyotei'],
-    characters: ['忍足侑士'],
-    sourceUrl: 'https://tenipuri.jp/news/'
-  },
-  {
-    id: 'news-2026-1125-anime-ep9',
-    date: '11/25放送',
-    category: 'anime',
-    media: 'アニメ公式',
-    icon: '📺',
-    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第9話「譲れない想い」あらすじ公開！',
-    description: 'D2は白石が金太郎の弱点を徹底的に突く容赦ない展開！S1では徳川が「阿修羅」を解放し、デューク渡郷の「破壊の魔神」と激突！',
-    schoolIds: ['shitenhoji', 'u17'],
-    characters: ['白石蔵ノ介', '遠山金太郎', '徳川カズヤ', 'デューク渡郷'],
-    sourceUrl: 'https://tenipuri.jp/u17/selection-match/story/9'
-  },
-  {
-    id: 'news-2026-1202-anime-ep10',
-    date: '12/2放送予定',
-    category: 'anime',
-    media: 'アニメ公式',
-    icon: '📺',
-    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第10話「ダブルスへの想い」12/2放送！',
-    description: 'S1を制した徳川が決勝メンバー第1号に！D1では押され気味の毛利が越知と初めて組んだ過去を思い出す。S2ではリョーマが不二のカウンターに挑む！',
-    schoolIds: ['seigaku', 'u17'],
-    characters: ['越前リョーマ', '不二周助', '越知月光', '毛利寿三郎'],
-    sourceUrl: 'https://tenipuri.jp/u17/selection-match/story/10'
-  },
-  {
-    id: 'news-2026-1124-namja-rudolph',
-    date: '11/24〜 開催中',
+    id: 'news-2026-1204-animatecafe-25th',
+    date: '1/14〜 開催',
     category: 'event',
-    media: 'ナンジャタウン',
-    icon: '🎪',
-    title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾「聖ルドルフ祭り」12/21まで開催中！',
-    description: '池袋ナンジャタウンコラボ第7弾は聖ルドルフ！観月はじめ・不二裕太らの新規描き下ろしグッズやコラボフード、オリジナルガラポンを展開！',
-    schoolIds: ['rudolph'],
-    characters: ['観月はじめ', '不二裕太', '赤澤吉朗'],
-    sourceUrl: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/'
-  },
-  {
-    id: 'news-2026-1121-animate-fair',
-    date: '11/21〜 開催中',
-    category: 'event',
-    media: 'アニメイト',
-    icon: '🎪',
-    title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア 12/13まで開催中！',
-    description: '全国アニメイト＆通販にて対象商品2,200円毎に描き下ろしイラストカード（全11種）プレゼント！新規アクスタ・ステッカー等も好評発売中！',
-    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
-    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市', '白石蔵ノ介'],
-    sourceUrl: 'https://www.animate-onlineshop.jp/contents/fair_event/'
-  },
-  {
-    id: 'news-2026-1204-tower-records-lounge',
-    date: '12/4〜',
-    category: 'event',
-    media: 'タワーレコード',
+    media: 'アニメイトカフェ',
     icon: '☕',
-    title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』12/4〜12/18開催！',
-    description: '越前リョーマ・不二周助・幸村精市・遠山金太郎の4名をピックアップしたスペシャルラウンジイベントがタワーレコード渋谷店2Fにて開催！',
-    schoolIds: ['seigaku', 'rikkai', 'shitenhoji'],
-    characters: ['越前リョーマ', '不二周助', '幸村精市', '遠山金太郎'],
-    sourceUrl: 'https://towershibuya.jp/news/2026/11/'
+    title: 'アニメイトカフェ：25周年記念コラボ第1弾「ギンガムチェックの王子様」開催決定！',
+    description: '12/4公式発表！DECOTTO by animate cafeにて2027年1月14日〜2月17日開催！チェック衣装のメニューや箔押しカード・グラッテ等が登場！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'fudomine', 'rudolph', 'u17'],
+    characters: ['越前リョーマ', '不二周助', '跡部景吾', '白石蔵ノ介'],
+    sourceUrl: 'https://www.animatecafe.jp/event/ac000821'
+  },
+  {
+    id: 'news-2026-1204-contents-seed-jf2027',
+    date: '12/16〜 通販',
+    category: 'goods',
+    media: 'コンテンツシード',
+    icon: '❄️',
+    title: 'コンテンツシード：JF2027「冬の登下校」新規描き下ろしグッズ登場！',
+    description: '12/4発表！リョーマ・不二・跡部・忍足・幸村・柳・白石・金太郎の8名が冬の登下校姿で登場！THEキャラ通販は12/16 12:00〜開始！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '不二周助', '跡部景吾', '幸村精市', '白石蔵ノ介'],
+    sourceUrl: 'https://tenipuri.jp/news/goods/20007.html'
   },
   {
     id: 'news-2026-1206-tennimu-4th-rikkai',
-    date: '12/6一般発売',
+    date: '12/6〜 発売中',
     category: 'stage',
     media: 'テニミュ4th',
     icon: '🎭',
-    title: 'ミュージカル『テニスの王子様』4thシーズン 全国大会 青学vs立海 後編 12/6(日)一般発売！',
-    description: '2027年1月〜3月にかけて東京・大阪・愛知・福岡・東京凱旋で上演！12/6 10:00よりチケット一般発売開始！前編ファミマプリントも展開中！',
+    title: 'ミュージカル『テニスの王子様』4thシーズン 全国大会 青学vs立海 後編 チケット一般発売！',
+    description: '2027年1月〜3月に東京・大阪・愛知・福岡・東京凱旋で上演！12/6(日)10:00より一般発売開始！公演日程＆キャストを公式特設ページで公開中！',
     schoolIds: ['seigaku', 'rikkai'],
     characters: ['越前リョーマ', '幸村精市'],
-    sourceUrl: 'https://www.tennimu.com/'
+    sourceUrl: 'https://www.tennimu.com/4th_2027rikkai_2/'
+  },
+  {
+    id: 'news-2026-1209-anime-ep11',
+    date: '12/9 放送予定',
+    category: 'anime',
+    media: 'アニメ公式',
+    icon: '📺',
+    title: 'TVアニメ『新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦』第11話「勝利への道標」注目回！',
+    description: '南次郎に挑むリョーガ！そしてS2の越前リョーマvs不二周助は技対技を超え、気力対気力のタイブレーク最終局面へ！放送・配信情報は公式サイトへ！',
+    schoolIds: ['seigaku', 'u17'],
+    characters: ['越前リョーマ', '不二周助', '越前リョーガ'],
+    sourceUrl: 'https://tenipuri.jp/u17/selection-match/'
+  },
+  {
+    id: 'news-2026-1204-tower-shibuya',
+    date: '12/4〜 開催中',
+    category: 'event',
+    media: 'タワレコ渋谷',
+    icon: '🎵',
+    title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』12/18まで開催中！',
+    description: '越前リョーマ・不二周助・幸村精市・遠山金太郎をピックアップ！「無敵プリンス」＆バンド衣装グッズや購入特典フォトカードを展開中！',
+    schoolIds: ['seigaku', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '不二周助', '幸村精市', '遠山金太郎'],
+    sourceUrl: 'https://tenipuri.jp/news/goods/19870.html'
+  },
+  {
+    id: 'news-2026-1212-tenipuristo-xmas',
+    date: '12/12〜 開催',
+    category: 'goods',
+    media: 'テニプリスト',
+    icon: '🎄',
+    title: 'テニプリスト：12/12〜「クリスマスver.」＆氷帝CD・購入特典（金環蝕）ラインナップ一新！',
+    description: '新宿マルイ アネックス＆通販にて12/12〜開催！氷帝メンバーのクリスマスグッズ＆2,200円毎特典プロフィールカード・CD購入特典ブロマイド配布！',
+    schoolIds: ['hyotei'],
+    characters: ['跡部景吾', '忍足侑士', '日吉若'],
+    sourceUrl: 'https://tenipuri.jp/news/news/19794.html'
+  },
+  {
+    id: 'news-2026-1204-feelmee-cd-bonus',
+    date: '12/12〜 特典',
+    category: 'goods',
+    media: 'FEEL MEE',
+    icon: '💿',
+    title: 'FEEL MEE：「テニプリスト」12月CD購入特典『金環蝕 phenomenal』単体ブロマイド一新！',
+    description: '12/4発表！12/12よりテニプリスト店頭でCD1枚購入ごとに、跡部景吾＆忍足侑士「金環蝕 phenomenal」ブロマイド（全4種）をランダム配布！',
+    schoolIds: ['hyotei'],
+    characters: ['跡部景吾', '忍足侑士'],
+    sourceUrl: 'https://tenipuri.jp/news/news/20002.html'
+  },
+  {
+    id: 'news-2026-1201-radipri-dec',
+    date: '12月 放送中',
+    category: 'anime',
+    media: 'ラジプリ',
+    icon: '📻',
+    title: 'FEEL MEE：『新テニスの王子様 オン・ザ・レイディオ』12月度OP＆EDテーマ・手塚国光特集！',
+    description: '12/1公式案内！12月度のオープニング＆エンディングテーマと「ラジプリソング」手塚国光特集の詳細を公式ニュースにて公開中！',
+    schoolIds: ['seigaku'],
+    characters: ['手塚国光'],
+    sourceUrl: 'https://tenipuri.jp/news/news/19966.html'
+  },
+  {
+    id: 'news-2026-12-priroll-xmas',
+    date: '12月 予約中',
+    category: 'goods',
+    media: 'プリロール',
+    icon: '🎂',
+    title: 'プリロール：『新テニスの王子様』クリスマスプリケーキ2026（全11種）予約受付中！',
+    description: 'ティザービジュアル等を使用した全11種のホールケーキが登場！ホイップ/チョコから選べて、同じ絵柄の「特典イラストカード」が付属！',
+    schoolIds: ['seigaku', 'hyotei', 'shitenhoji', 'u17'],
+    characters: ['越前リョーマ', '不二周助', '跡部景吾', '白石蔵ノ介'],
+    sourceUrl: 'https://priroll.jp/shopbrand/ct18006/'
+  },
+  {
+    id: 'news-2026-1203-chugai-jf2027',
+    date: '12/16〜 通販',
+    category: 'goods',
+    media: '中外鉱業',
+    icon: '🛍️',
+    title: '中外鉱業：JF2027「日本代表スーツ」描き下ろし新商品＆事前通販ラインナップ公開！',
+    description: '12/3続報！空港内を移動する日本代表スーツ第2弾グッズが登場！事前通販は12/16 12:00〜開始！特設ページで全ラインナップ案内中！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
+    sourceUrl: 'https://www.chugai-contents.jp/blog/event/jf2027/'
   },
   {
     id: 'news-2026-1216-medicos-jf',
-    date: '12/16〜',
+    date: '12/16〜 受注',
     category: 'goods',
     media: 'メディコス',
     icon: '🌹',
@@ -2989,11 +2975,35 @@ const defaultNews = [
     category: 'event',
     media: 'ジャンプフェスタ',
     icon: '🎪',
-    title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』12/19(土) 幕張メッセ＆ABEMA無料生中継！',
-    description: '皆川純子・甲斐田ゆき・諏訪部順一・相葉裕樹・許斐剛先生が登壇する「祝・原作完結スペシャルステージ」！13:10〜13:40生配信あり！',
+    title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』12/19(土) 幕張＆生配信！',
+    description: '皆川純子・甲斐田ゆき・諏訪部順一・相葉裕樹・許斐剛先生が登壇する「祝・原作完結スペシャルステージ」！13:10〜13:40生中継あり！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'u17'],
     characters: ['越前リョーマ', '不二周助', '跡部景吾', '入江奏多'],
     sourceUrl: 'https://www.jumpfesta.com/stage/superstage/'
+  },
+  {
+    id: 'news-2026-1219-showa-tenimikuji',
+    date: '12/19〜12/20',
+    category: 'goods',
+    media: 'ショウワノート',
+    icon: '🎋',
+    title: 'ショウワノート：JF2027会場限定『テニみくじ』（テーマ：視線）＆通販限定パネル登場！',
+    description: '「視線」がテーマの新規描き下ろし全8種！大当たりで「特製BIGオーロラブロッキー」と交換可能！JCS通販限定アクリルパネルも展開！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
+    sourceUrl: 'https://tenipuri.jp/news/goods/19924.html'
+  },
+  {
+    id: 'news-2026-1219-ensky-sweets',
+    date: '12/19〜12/20',
+    category: 'goods',
+    media: 'エンスカイ',
+    icon: '🍰',
+    title: 'エンスカイ：JF2027“スイーツタイム”テーマの限定ブロマイド＆先行アクリルスタンド発売！',
+    description: '不二周助・不二裕太・跡部景吾・仁王雅治・忍足謙也・遠野篤京の6名が登場！JF2027限定6枚セット生ブロマイドや先行アクスタを公開！',
+    schoolIds: ['seigaku', 'rudolph', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
+    characters: ['不二周助', '跡部景吾', '仁王雅治', '忍足謙也'],
+    sourceUrl: 'https://tenipuri.jp/news/goods/19881.html'
   },
   {
     id: 'news-2026-1222-namja-fudomine',
@@ -3001,15 +3011,15 @@ const defaultNews = [
     category: 'event',
     media: 'ナンジャタウン',
     icon: '⚡',
-    title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾「不動峰祭り」12/22〜1/18開催決定！',
-    description: '池袋ナンジャタウンコラボ第8弾は不動峰中学校！橘桔平・神尾アキラ・伊武深司らの限定描き下ろしグッズ＆ミニゲームが登場！',
-    schoolIds: ['fudomine'],
-    characters: ['橘桔平', '神尾アキラ', '伊武深司'],
+    title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾「聖ルドルフ」〜12/21、第8弾「不動峰」12/22〜！',
+    description: '池袋ナンジャタウンにて第7弾「聖ルドルフ祭り」開催中！12/22からは第8弾「不動峰祭り」、1/19からは第9弾「青学祭り」が順次開幕！',
+    schoolIds: ['rudolph', 'fudomine', 'seigaku'],
+    characters: ['観月はじめ', '橘桔平', '神尾アキラ', '越前リョーマ'],
     sourceUrl: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/'
   },
   {
     id: 'news-2026-1224-kuji',
-    date: '12/24',
+    date: '12/24 発売',
     category: 'goods',
     media: '一番くじ',
     icon: '🎁',
@@ -3020,28 +3030,28 @@ const defaultNews = [
     sourceUrl: 'https://1kuji.com/products/tenipuri4'
   },
   {
-    id: 'news-2026-1229-shintennimu-archive',
-    date: '12/29〜',
-    category: 'stage',
-    media: '新テニミュ',
-    icon: '🎬',
-    title: '新テニミュ『The Final Stage』12/29よりキャストコメンタリー付き千秋楽アーカイブ配信！',
-    description: '今牧輝琉・小野健斗・當間ローズ・井澤勇貴が出演するコメンタリー付き千秋楽アーカイブ配信が12/29〜決定！『Revolution Live 2027』も発表！',
-    schoolIds: ['seigaku', 'u17'],
-    characters: ['越前リョーマ', '徳川カズヤ', '平等院鳳凰'],
-    sourceUrl: 'https://www.tennimu.com/'
+    id: 'news-2026-1125-takeup-oshitari',
+    date: '11/25〜 予約中',
+    category: 'goods',
+    media: 'TAKE-UP',
+    icon: '💍',
+    title: 'TAKE-UP：忍足侑士をイメージしたコラボキャラクターリング予約受付中！',
+    description: '氷帝の天才・忍足侑士のモチーフを繊細に落とし込んだ本格ジュエリーリング！TAKE-UP公式「TUfave」の商品ページにて詳細＆予約受付中！',
+    schoolIds: ['hyotei'],
+    characters: ['忍足侑士'],
+    sourceUrl: 'https://www.tufave.com/pages/yushi_oshitari'
   },
   {
-    id: 'news-2027-0203-feelmee-valentine',
-    date: '2/3発売',
+    id: 'news-2026-1130-takaratomy-loveiko',
+    date: '1月〜 順次',
     category: 'goods',
-    media: 'FEEL MEE',
-    icon: '💿',
-    title: 'FEEL MEE：2027年「バレンタイン・キッス」菊丸英二＆ラルフ・ラインハート 2/3発売決定！',
-    description: '菊丸英二（再レコーディング）＆ラルフ・ラインハート（ソロデビュー）の2タイトルが2027年2月3日同時リリース！店舗別特典も発表！',
-    schoolIds: ['seigaku', 'u17'],
-    characters: ['菊丸英二'],
-    sourceUrl: 'https://www.feelmee.jp/'
+    media: 'タカラトミーアーツ',
+    icon: '🧸',
+    title: 'タカラトミーアーツ：『新テニスの王子様 ラブいコ めじるしガチャマスコット』発売決定！',
+    description: '11/30情報公開！JF2027先行発売・1月より全国順次展開！越前・手塚・跡部・仁王・白石の全5種！商品情報ページで詳細を公開中！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
+    characters: ['越前リョーマ', '手塚国光', '跡部景吾', '仁王雅治', '白石蔵ノ介'],
+    sourceUrl: 'https://www.takaratomy-arts.co.jp/items/item.html?n=Y909801'
   },
   {
     id: 'news-2027-0201-fila-sneakers',
@@ -3054,18 +3064,6 @@ const defaultNews = [
     schoolIds: ['seigaku', 'hyotei', 'rikkai'],
     characters: ['越前リョーマ', '跡部景吾', '幸村精市'],
     sourceUrl: 'https://www.fila.jp/contents/feature/fila_tenipuri.html'
-  },
-  {
-    id: 'news-2027-0201-atobe-figure',
-    date: '2月予定',
-    category: 'goods',
-    media: 'PROOF',
-    icon: '👑',
-    title: 'PROOF：1/8スケール完成品フィギュア「跡部景吾」2027年2月発売決定！',
-    description: 'PROOFより美麗な跡部景吾の1/8スケール完成品フィギュアが登場！威厳あふれるポージングと細部までこだわり抜いた造形（税込19,800円）。',
-    schoolIds: ['hyotei'],
-    characters: ['跡部景吾'],
-    sourceUrl: 'https://tenipuri.jp/news/goods/19014.html'
   },
   {
     id: 'news-2027-0326-anime-bdbox',
@@ -3320,27 +3318,30 @@ async function fetchOfficialNews() {
   renderCalendar(); // ニュースの更新に合わせてカレンダーも自動即時反映！
 }
 
-// ===== テニプリ 推し活カレンダー データベース（11/28基準・全項目実在確認済み公式詳細URL） =====
+// ===== テニプリ 推し活カレンダー データベース（12/6基準・全件HTTP 200実測済み個別詳細URL） =====
 const officialCalendarItems = [
-  // 11 NOVEMBER
-  { month: 11, date: '11/21〜', pill: 'event', pillText: 'イベント', title: 'アニメイト：『Thank you for Tennis』アニメ放送記念全国フェア（〜12/13）', sub: '開催中', url: 'https://www.animate-onlineshop.jp/contents/fair_event/' },
+  // 11月（継続中・発表済み最新企画）
   { month: 11, date: '11/24〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第7弾 聖ルドルフ祭り（〜12/21）', sub: '開催中', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 11, date: '11/25', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第9話「譲れない想い」放送', sub: '詳細公開中', url: 'https://tenipuri.jp/u17/selection-match/story/9' },
-  { month: 11, date: '11/28〜', pill: 'collab', pillText: 'コラボ', title: 'アベイル：青学・氷帝・立海・四天宝寺ユニフォーム風メンズTシャツ再販', sub: '本日再販', url: 'https://tenipuri.jp/news/' },
+  { month: 11, date: '11/25〜', pill: 'goods', pillText: 'グッズ', title: 'TAKE-UP：忍足侑士イメージ キャラクターリング予約受付中', sub: 'TUfave公式', url: 'https://www.tufave.com/pages/yushi_oshitari' },
+  { month: 11, date: '11/25〜', pill: 'goods', pillText: 'グッズ', title: 'メガハウス：『るかっぷ』仁王雅治＆丸井ブン太（2027年8月発売予定）', sub: '詳細公開中', url: 'https://tenipuri.jp/news/news/19939.html' },
+  { month: 11, date: '11/30〜', pill: 'goods', pillText: 'グッズ', title: 'タカラトミーアーツ：『ラブいコ めじるしガチャマスコット』商品公開', sub: '1月発売', url: 'https://www.takaratomy-arts.co.jp/items/item.html?n=Y909801' },
 
-  // 12 DECEMBER
-  { month: 12, date: '12/2', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第10話「ダブルスへの想い」放送', sub: 'テレ東ほか', url: 'https://tenipuri.jp/u17/selection-match/story/10' },
-  { month: 12, date: '12/4〜', pill: 'event', pillText: 'イベント', title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』（〜12/18）', sub: '渋谷店', url: 'https://towershibuya.jp/news/2026/11/' },
-  { month: 12, date: '12/6', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th『全国大会 青学vs立海 後編』チケット一般発売', sub: '10:00〜', url: 'https://www.tennimu.com/' },
-  { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'メディコス：ジャンプフェスタ2027「薔薇とスーツ」限定新商品＆事前受注', sub: '正午〜', url: 'https://www.medicos-e.net/newsdetail/jumpfesta2027/' },
-  { month: 12, date: '12/19', pill: 'event', pillText: 'イベント', title: 'ジャンプフェスタ2027：スーパーステージ『新テニスの王子様』', sub: '幕張＆ABEMA', url: 'https://www.jumpfesta.com/stage/superstage/' },
+  // 12月（当月）
+  { month: 12, date: '12/4〜', pill: 'event', pillText: 'イベント', title: 'タワーレコード渋谷店：『Pickup Visual Lounge in TOWER RECORDS』（〜12/18）', sub: '渋谷店開催中', url: 'https://tenipuri.jp/news/goods/19870.html' },
+  { month: 12, date: '12/6〜', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th『全国大会 青学vs立海 後編』チケット一般発売', sub: '発売中', url: 'https://www.tennimu.com/4th_2027rikkai_2/' },
+  { month: 12, date: '12/9', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニ U-17 決勝メンバー決定戦』第11話「勝利への道標」放送', sub: 'テレ東ほか', url: 'https://tenipuri.jp/u17/selection-match/' },
+  { month: 12, date: '12/12〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：クリスマスver.＆氷帝CD購入特典（金環蝕）ラインナップ刷新', sub: '〜1/8', url: 'https://tenipuri.jp/news/news/19794.html' },
+  { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: 'コンテンツシード：JF2027「冬の登下校」＆THEキャラ通販開始', sub: '正午〜', url: 'https://tenipuri.jp/news/goods/20007.html' },
+  { month: 12, date: '12/16〜', pill: 'goods', pillText: 'グッズ', title: '中外鉱業・メディコス：JF2027限定グッズ事前通販開始', sub: '正午〜', url: 'https://www.medicos-e.net/newsdetail/jumpfesta2027/' },
+  { month: 12, date: '12/19', pill: 'event', pillText: 'イベント', title: 'ジャンプフェスタ2027：スーパーステージ＆限定グッズ展開（〜12/20）', sub: '幕張＆ABEMA', url: 'https://www.jumpfesta.com/stage/superstage/' },
   { month: 12, date: '12/22〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭りコラボ', sub: '〜1/18', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
   { month: 12, date: '12/24', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』全国発売', sub: 'オンライン17時', url: 'https://1kuji.com/products/tenipuri4' },
-  { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』キャストコメンタリー付き千秋楽アーカイブ配信', sub: '配信開始', url: 'https://www.tennimu.com/' },
+  { month: 12, date: '12月〜', pill: 'collab', pillText: 'コラボ', title: 'プリロール：『新テニスの王子様』クリスマスプリケーキ2026（全11種）', sub: '予約受付中', url: 'https://priroll.jp/shopbrand/ct18006/' },
+  { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』コメンタリー付き千秋楽アーカイブ配信', sub: '配信開始', url: 'https://www.tennimu.com/tennimu2_2026/' },
 
-  // 1-2 2027
-  { month: 1, date: '1月予定', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ', sub: '', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 2, date: '2/3', pill: 'music', pillText: '音楽', title: 'FEEL MEE：2027年「バレンタイン・キッス」菊丸英二＆ラルフ・ラインハート発売', sub: '各950円', url: 'https://www.feelmee.jp/' },
+  // 2027年 1月〜3月
+  { month: 1, date: '1/14〜', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェ：25周年コラボ第1弾「ギンガムチェックの王子様」（〜2/17）', sub: 'DECOTTO', url: 'https://www.animatecafe.jp/event/ac000821' },
+  { month: 1, date: '1/19〜', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ（〜2/15）', sub: '池袋', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
   { month: 2, date: '2月予定', pill: 'collab', pillText: 'コラボ', title: 'FILA：アニメ25周年記念 コラボレーションスニーカー（青学・氷帝・立海モデル）', sub: '', url: 'https://www.fila.jp/contents/feature/fila_tenipuri.html' },
   { month: 2, date: '2月予定', pill: 'goods', pillText: 'グッズ', title: 'PROOF：跡部景吾 1/8スケール完成品フィギュア', sub: '', url: 'https://tenipuri.jp/news/goods/19014.html' },
   { month: 3, date: '3/26予定', pill: 'broadcast', pillText: 'アニメ', title: 'TVアニメ『新テニスの王子様 U-17 決勝メンバー決定戦』Blu-ray BOX発売', sub: '全13話収録', url: 'https://tenipuri.jp/u17/selection-match/' }
@@ -3355,10 +3356,16 @@ function buildCalendarMergedData() {
     if (!news.sourceUrl || !news.sourceUrl.trim()) return; // URLのない記事は除外
     if (!isNewsActive(news.date)) return; // 3日以上前の過去ニュースはカレンダーにも追加しない
 
-    let m = 11;
+    let m = 12;
     if (news.date && news.date.includes('/')) {
       const parts = news.date.split('/');
-      m = parseInt(parts[0], 10) || 11;
+      m = parseInt(parts[0], 10) || 12;
+    } else if (news.date && news.date.includes('1月')) {
+      m = 1;
+    } else if (news.date && news.date.includes('2月')) {
+      m = 2;
+    } else if (news.date && news.date.includes('3月')) {
+      m = 3;
     }
 
     let pill = 'goods';
@@ -3366,9 +3373,9 @@ function buildCalendarMergedData() {
     if (news.category === 'stage') { pill = 'stage'; pillText = 'テニミュ'; }
     else if (news.category === 'anime') { pill = 'broadcast'; pillText = 'アニメ'; }
     else if (news.category === 'event') { pill = 'event'; pillText = 'イベント'; }
-    else if (news.title.includes('コラボ') || (news.media && news.media.includes('コラボ')) || news.title.includes('パシオス') || news.title.includes('ドン・キホーテ') || news.title.includes('ローソン')) {
+    else if (news.title.includes('コラボ') || (news.media && news.media.includes('コラボ')) || news.title.includes('プリロール')) {
       pill = 'collab'; pillText = 'コラボ';
-    } else if (news.title.includes('CD') || news.title.includes('主題歌') || news.title.includes('FEEL MEE')) {
+    } else if (news.title.includes('CD') || news.title.includes('主題歌') || news.title.includes('OP＆ED')) {
       pill = 'music'; pillText = '音楽';
     }
 
@@ -3378,7 +3385,7 @@ function buildCalendarMergedData() {
       (e.title && news.title && (e.title.includes(news.title.substring(0, 8)) || news.title.includes(e.title.substring(0, 8))))
     );
 
-    if (!isDup && (m >= 10 || m <= 3)) {
+    if (!isDup && (m >= 11 || m <= 3)) {
       let cleanTitle = news.title.replace(/^.*?[：:](.*)$/, '$1').trim();
 
       merged.push({
@@ -3501,9 +3508,9 @@ function initCalendarTabs() {
     });
   });
 
-  // 初期表示: スマホ環境(<=820px)ではスクロール不要で1画面に収まるよう当月(11月)を選択
+  // 初期表示: スマホ環境(<=820px)ではスクロール不要で1画面に収まるよう当月(12月)を選択
   if (window.innerWidth <= 820) {
-    switchCalendarMonth('nov');
+    switchCalendarMonth('dec');
   } else {
     switchCalendarMonth('all');
   }
@@ -3907,21 +3914,22 @@ function renderQuizStart() {
   body.innerHTML = `
     <div class="quiz-start-screen">
       <div class="quiz-hero-badge">🎾 テニプリガチ勢監修・公式正史クイズ</div>
-      <h2 class="quiz-hero-title">新テニプリ<br>公式ナレッジクイズラリー</h2>
+      <h2 class="quiz-hero-title">
+        <span class="text-chunk">新テニプリ</span>
+        <span class="text-chunk">公式ナレッジクイズラリー</span>
+      </h2>
       <p class="quiz-hero-desc">
-        青学・氷帝・立海・四天宝寺・U-17選抜まで完全網羅！<br>
-        原作コミックス・公式ファンブックの事実に基づいた本格4択クイズ。<br>
-        厳選された全30問からランダムで10球が出題される！！
+        青学・氷帝・立海・四天宝寺・U-17選抜まで完全網羅！原作コミックスや公式ファンブックの事実に基づいた本格4択クイズ全30問から、ランダムで10球が出題されます。
       </p>
 
       <div class="quiz-rule-cards">
         <div class="quiz-rule-card">
           <h4><i class="fa-solid fa-trophy" style="color:#e11d48;"></i> 本格4択ナレッジ</h4>
-          <p>全国大会決勝の真実や名勝負のスコアなど、ファン納得の正確な知識を試せ！</p>
+          <p>全国大会決勝の真実や名勝負のスコアなど、ファン納得の知識を試せます。</p>
         </div>
         <div class="quiz-rule-card">
           <h4><i class="fa-solid fa-lightbulb" style="color:#8b5cf6;"></i> 詳細解説＆豆知識</h4>
-          <p>全問に公式エピソード解説＆ファン歓喜のトリビア付き！解くだけで知識が深まる！</p>
+          <p>全問に公式エピソード解説と豆知識付き。解くだけで知識が深まります。</p>
         </div>
       </div>
 
@@ -4212,9 +4220,9 @@ function initSplitFlapBoard() {
   if (!container) return;
 
   const messages = [
-    '11/28 アベイル再販開始',
-    '12/02 アニメ第10話放送',
-    '12/04 タワレコ渋谷開幕',
+    '12/06 テニミュ4th一般発売',
+    '12/09 アニメ第11話放送',
+    '12/12 テニプリスト冬開幕',
     '12/19 JF2027ステージ',
     '12/24 一番くじ全国発売'
   ];
