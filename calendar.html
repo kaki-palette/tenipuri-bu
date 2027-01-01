@@ -472,7 +472,7 @@
       <!-- ヘッダー -->
       <div class="poster-head">
         <div class="poster-head-left">
-          <div class="poster-badge">2026年12月 — 2027年3月</div>
+          <div class="poster-badge">2027年1月 — 3月</div>
           <h1>テニプリ 推し活カレンダー</h1>
           <div class="poster-subtitle">日付が決まっている公式予定のみを掲載しています。項目をタップすると公式詳細ページへ移動できます。</div>
         </div>
@@ -484,45 +484,27 @@
       </div>
 
       <div class="poster-body">
-        <!-- 凡例ピル -->
-        <div class="poster-legend">
-          <span class="legend-label">種類：</span>
-          <span class="legend-item pill-goods">グッズ</span>
-          <span class="legend-item pill-broadcast">放送・アニメ</span>
-          <span class="legend-item pill-stage">テニミュ</span>
-          <span class="legend-item pill-event">イベント</span>
-          <span class="legend-item pill-collab">コラボ</span>
-          <span class="legend-item pill-music">音楽</span>
-        </div>
-
-        <!-- 12月（今月）カード -->
+        <!-- 1月（今月）カード -->
         <div class="month-card">
           <div class="month-head">
             <div class="month-head-left">
-              <span class="month-num">12月</span>
+              <span class="month-num">1月</span>
               <span class="month-name">今月の確定スケジュール</span>
             </div>
             <span class="month-note">タップで公式ページへ</span>
           </div>
-          <div class="month-items" id="items-dec">
+          <div class="month-items" id="items-jan">
             <!-- JSで動的レンダリング -->
           </div>
         </div>
 
-        <!-- 2027年セクション -->
+        <!-- 2027年 2月〜3月セクション -->
         <div class="section-2027">
           <div class="head-2027">
             <span class="year-2027">2027年</span>
-            <span class="title-2027">1月 — 3月の確定予定</span>
+            <span class="title-2027">2月 — 3月の確定予定</span>
           </div>
-          <div class="grid-2027">
-            <!-- 1月 -->
-            <div class="subcard-2027 subcard-jan">
-              <div class="subcard-title">1月</div>
-              <ul class="subcard-list" id="items-2027-1">
-                <!-- JSで動的レンダリング -->
-              </ul>
-            </div>
+          <div class="grid-2027" style="grid-template-columns: repeat(2, 1fr);">
             <!-- 2月 -->
             <div class="subcard-2027 subcard-feb">
               <div class="subcard-title">2月</div>
@@ -555,26 +537,27 @@
   </div>
 
   <script>
-    // ===== 最新カレンダーデータ（12/28基準・日付完全確定＆HTTP 200実測済み個別詳細URLのみ） =====
+    // ===== 最新カレンダーデータ（2027/1/1基準・日付完全確定＆HTTP 200実測済み個別詳細URLのみ） =====
     const defaultCalendarItems = [
-      // 12月（今月・継続中〜月末）
-      { month: 12, date: '12/12〜1/8', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：クリスマスグッズ＆氷帝CD特典（金環蝕）展開中', url: 'https://tenipuri.jp/news/news/19794.html' },
-      { month: 12, date: '12/22〜1/18', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭り', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-      { month: 12, date: '12/24〜', pill: 'goods', pillText: 'グッズ', title: '一番くじ『新テニスの王子様 -オレは上に行くよ-』全国発売中', url: 'https://1kuji.com/products/tenipuri4' },
-      { month: 12, date: '12/25〜1/6', pill: 'event', pillText: 'イベント', title: 'タワレコあべのHoop店：『Pickup Visual Lounge』第2弾開催中', url: 'https://tenipuri.jp/news/goods/20175.html' },
-      { month: 12, date: '12/26〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト店頭：芥川慈郎「Mr.Mayの夢物語」未年グッズ発売中', url: 'https://tenipuri.jp/news/goods/20070.html' },
-      { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』コメンタリー付き千秋楽アーカイブ配信', url: 'https://www.tennimu.com/tennimu2_2026/' },
-
-      // 2027年 1月〜3月（日付完全確定のみ）
+      // 2027年1月（今月・継続中含む）
+      { month: 1, date: '〜1/6', pill: 'event', pillText: 'イベント', title: 'タワレコあべのHoop店：『Pickup Visual Lounge』第2弾開催中', url: 'https://tenipuri.jp/news/goods/20175.html' },
+      { month: 1, date: '〜1/8', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：クリスマスグッズ＆氷帝CD特典（金環蝕）展開中', url: 'https://tenipuri.jp/news/news/19794.html' },
+      { month: 1, date: '〜1/18', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭り', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
+      { month: 1, date: '発売中', pill: 'goods', pillText: 'グッズ', title: '一番くじ『新テニスの王子様 -オレは上に行くよ-』全国発売中', url: 'https://1kuji.com/products/tenipuri4' },
+      { month: 1, date: '配信中', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』コメンタリー付き千秋楽アーカイブ配信', url: 'https://www.tennimu.com/tennimu2_2026/' },
+      { month: 1, date: '1/3〜', pill: 'broadcast', pillText: 'ラジオ', title: 'ラジプリ 2027年1月度 OP&EDテーマ＆菊丸英二特集', url: 'https://tenipuri.jp/news/news/20431.html' },
       { month: 1, date: '1/9〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト「書初め大会」（青学vs六角）', url: 'https://tenipuri.jp/news/news/20229.html' },
       { month: 1, date: '1/9〜2/12', pill: 'music', pillText: '音楽', title: 'テニプリスト 青学・六角CD＆青酢グッズ', url: 'https://tenipuri.jp/news/goods/20254.html' },
-      { month: 1, date: '1/9〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト通販 慈郎未年グッズ', url: 'https://tenipuri.jp/news/goods/20070.html' },
-      { month: 1, date: '1/14〜2/17', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェ25周年', url: 'https://www.animatecafe.jp/event/ac000821' },
-      { month: 1, date: '1/15〜2/14', pill: 'collab', pillText: 'コラボ', title: 'イオン×新テニ コラボ第1弾', url: 'https://tenipuri.jp/news/news/20287.html' },
-      { month: 1, date: '1/15', pill: 'goods', pillText: 'グッズ', title: 'FILA コラボスニーカー発売', url: 'https://tenipuri.jp/news/goods/20248.html' },
+      { month: 1, date: '1/9〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト通販 慈郎未年グッズ（店頭発売中）', url: 'https://tenipuri.jp/news/goods/20070.html' },
+      { month: 1, date: '1/14〜2/17', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェ＆グラッテ25周年（2016復刻も）', url: 'https://tenipuri.jp/news/news/20419.html' },
+      { month: 1, date: '1/15〜2/14', pill: 'collab', pillText: 'コラボ', title: 'イオン×新テニ コラボ第1弾（手塚館内放送）', url: 'https://tenipuri.jp/news/news/20287.html' },
+      { month: 1, date: '1/15', pill: 'goods', pillText: 'グッズ', title: 'FILA コラボスニーカー「Potent」発売', url: 'https://tenipuri.jp/news/goods/20248.html' },
+      { month: 1, date: '1/16〜1/31', pill: 'event', pillText: 'イベント', title: 'タワレコ福岡パルコ店：『Pickup Visual Lounge』第3弾', url: 'https://tenipuri.jp/news/news/20440.html' },
       { month: 1, date: '1/17〜3/22', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th 青学vs立海 後編', url: 'https://www.tennimu.com/4th_2027rikkai_2/' },
-      { month: 1, date: '1/19〜2/15', pill: 'event', pillText: 'イベント', title: 'ナンジャ 青学祭り', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
+      { month: 1, date: '1/19〜2/15', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：第9弾 青学祭り', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
       { month: 1, date: '1/30〜2/14', pill: 'event', pillText: 'イベント', title: 'POP UP STORE ～Pastel Spring～', url: 'https://tenipuri.jp/news/news/20091.html' },
+
+      // 2027年 2月〜3月（日付完全確定のみ）
       { month: 2, date: '2/3', pill: 'music', pillText: '音楽', title: 'バレンタイン・キッスCD発売（菊丸・ラルフ）', url: 'https://tenipuri.jp/news/news/20220.html' },
       { month: 2, date: '2/5〜2/7', pill: 'event', pillText: 'イベント', title: 'イオンコラボ 第1弾イベント', url: 'https://tenipuri.jp/news/news/20287.html' },
       { month: 2, date: '2/15〜3/14', pill: 'collab', pillText: 'コラボ', title: 'イオン×新テニ コラボ第2弾', url: 'https://tenipuri.jp/news/news/20287.html' },
@@ -584,10 +567,10 @@
     ];
 
     function renderPosterItems() {
-      const decContainer = document.getElementById('items-dec');
-      if (decContainer) {
-        const decItems = defaultCalendarItems.filter(i => i.month === 12 && i.url);
-        decContainer.innerHTML = decItems.map(item => `
+      const janContainer = document.getElementById('items-jan');
+      if (janContainer) {
+        const janItems = defaultCalendarItems.filter(i => i.month === 1 && i.url);
+        janContainer.innerHTML = janItems.map(item => `
           <a class="cal-row" href="${item.url}" target="_blank" rel="noopener noreferrer" title="${item.title}（公式ページへ移動）">
             <div class="cal-row-left">
               <span class="cal-date">${item.date}</span>
@@ -613,7 +596,6 @@
         `).join('');
       };
 
-      renderSubMonth(1, 'items-2027-1');
       renderSubMonth(2, 'items-2027-2');
       renderSubMonth(3, 'items-2027-3');
     }

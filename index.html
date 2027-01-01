@@ -2295,83 +2295,75 @@
       box-shadow: 0 6px 16px rgba(197, 155, 39, 0.28);
     }
 
-    /* ===== モダンUI：推し活サマリー（ベントー風4タイル） ===== */
-    .bento-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 0 0 22px;
-    }
-    @media (max-width: 820px) {
-      .bento-summary-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-    }
-    .bento-tile {
-      background: #ffffff;
-      border: 1px solid #d5dfd8;
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 2px 10px rgba(27, 67, 50, 0.05);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .bento-tile:hover {
-      transform: translateY(-2px);
-      border-color: #275842;
-      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.09);
-    }
-    .bento-tile.accent-tile {
-      background: linear-gradient(135deg, #1b4332 0%, #265640 100%);
-      border-color: #1b4332;
-      color: #ffffff;
-    }
-    .bento-tile.clickable {
-      cursor: pointer;
-    }
-    .bento-tile-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #52675c;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .bento-tile.accent-tile .bento-tile-label {
-      color: #d9cfa5;
-    }
-    .bento-tile-value {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: #1b4332;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-    .bento-tile.accent-tile .bento-tile-value {
-      color: #ffffff;
-    }
-    .bento-tile-sub {
-      font-size: 0.72rem;
-      color: #64748b;
-      line-height: 1.35;
-    }
-    .bento-tile.accent-tile .bento-tile-sub {
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    /* ===== モダンUI：キーワード検索＆推し校フィルター ===== */
+    /* ===== モダンUI：キーワード検索・並び替え・開催中トグル・推し校フィルター ===== */
     .news-filter-panel {
       background: #f6f8f5;
       border: 1px solid #d5dfd8;
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin: 12px 0 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+    .news-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .live-only-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid #cbd6ce;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .live-only-toggle:hover {
+      border-color: #1b4332;
+      color: #1b4332;
+    }
+    .live-only-toggle.active {
+      background: #1b4332;
+      border-color: #1b4332;
+      color: #ffffff;
+    }
+    .news-sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .news-sort-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .news-sort-select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #c7d4cb;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+    .news-sort-select:focus {
+      border-color: #1b4332;
+      box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.12);
     }
     .news-search-row {
       display: flex;
@@ -2683,7 +2675,7 @@
     <!-- ヘッダー -->
     <div class="cal-poster-header">
       <div class="cal-poster-title-area">
-        <div class="cal-header-sub">2026年12月 — 2027年3月</div>
+        <div class="cal-header-sub">2027年1月 — 3月</div>
         <h2 class="cal-header-title">テニプリ 推し活カレンダー</h2>
         <div class="cal-title-line"></div>
         <div class="cal-header-guide">日付が決まっている公式の予定だけを掲載しています。気になる予定をタップすると公式ページへ移動します。</div>
@@ -2698,36 +2690,25 @@
     </div>
 
     <div class="cal-inner-body">
-      <!-- 凡例ピルバー -->
-      <div class="cal-legend-row">
-        <span class="cal-legend-label">種類：</span>
-        <span class="cal-legend-pill pill-goods">グッズ</span>
-        <span class="cal-legend-pill pill-broadcast">放送・アニメ</span>
-        <span class="cal-legend-pill pill-stage">テニミュ</span>
-        <span class="cal-legend-pill pill-event">イベント</span>
-        <span class="cal-legend-pill pill-collab">コラボ</span>
-        <span class="cal-legend-pill pill-music">音楽</span>
-      </div>
-
       <!-- 月別ハイライト早見表（直感2ブロック） -->
       <div class="cal-glance-hint"><i class="fa-solid fa-hand-pointer"></i> 見たい時期を選ぶと下に表示されます</div>
       <div class="cal-glance-strip" id="cal-glance-strip">
-        <div class="cal-glance-col active" data-jump="dec">
-          <span class="cal-glance-badge badge-dec">12月（今月）</span>
+        <div class="cal-glance-col active" data-jump="jan">
+          <span class="cal-glance-badge badge-dec">1月（今月）</span>
           <div class="cal-glance-highlights">
-            <span>12/22〜 ナンジャ不動峰祭り</span>
-            <span>12/24〜 一番くじ発売中</span>
-            <span>12/25〜 タワレコあべの</span>
-            <span>12/29〜 新テニミュ配信</span>
+            <span>〜1/6 タワレコあべの・〜1/8 慈郎店頭</span>
+            <span>1/9〜 テニプリスト書初め大会</span>
+            <span>1/14〜 アニメイトカフェ・グラッテ</span>
+            <span>1/15〜 イオン・FILAコラボ</span>
           </div>
         </div>
         <div class="cal-glance-col" data-jump="2027">
-          <span class="cal-glance-badge badge-2027">2027年 1月〜3月</span>
+          <span class="cal-glance-badge badge-2027">2月〜3月の確定予定</span>
           <div class="cal-glance-highlights">
-            <span>1/9〜 テニプリスト書初め</span>
-            <span>1/15〜 イオン・FILAコラボ</span>
-            <span>1/17〜 テニミュ4th開幕</span>
-            <span>2/3 バレキスCD・3/20〜フェア</span>
+            <span>2/3 バレキスCD発売</span>
+            <span>2/15〜 イオンコラボ第2弾</span>
+            <span>3/20〜 アイドルフェア開幕</span>
+            <span>3/26 アニメ U-17 BD BOX</span>
           </div>
         </div>
       </div>
@@ -2735,94 +2716,33 @@
       <!-- クイックタブ（迷わない3ボタン） -->
       <div class="cal-quick-tabs" id="cal-quick-tabs">
         <button class="cal-qtab" data-target="all">すべて表示</button>
-        <button class="cal-qtab active" data-target="dec">12月（今月）</button>
-        <button class="cal-qtab" data-target="2027">2027年（1月〜3月）</button>
+        <button class="cal-qtab active" data-target="jan">1月（今月）</button>
+        <button class="cal-qtab" data-target="2027">2月〜3月</button>
       </div>
 
-      <!-- カレンダーカード（今月：12月） -->
+      <!-- カレンダーカード（今月：1月） -->
       <div class="cal-cards-grid" id="cal-cards-grid">
-        <div class="cal-block-card" data-cal-month="dec">
+        <div class="cal-block-card" data-cal-month="jan">
           <div class="cal-block-head head-dec">
             <div class="cal-block-head-left">
-              <span class="cal-block-num">12月</span>
+              <span class="cal-block-num">1月</span>
               <span class="cal-block-name">今月のスケジュール</span>
             </div>
             <span class="cal-block-note">日付確定のみ掲載</span>
           </div>
-          <div class="cal-block-list" id="cal-list-dec">
+          <div class="cal-block-list" id="cal-list-jan">
             <!-- JSで描画 -->
           </div>
         </div>
       </div>
 
-      <!-- 2027年セクション -->
+      <!-- 2027年 2月〜3月セクション -->
       <div class="cal-2027-box" data-cal-month="2027">
         <div class="cal-2027-head">
           <span class="cal-2027-year">2027年</span>
-          <span class="cal-2027-title">1月 — 3月の確定予定</span>
+          <span class="cal-2027-title">2月 — 3月の確定予定</span>
         </div>
-        <div class="cal-2027-grid">
-          <!-- 1月 -->
-          <div class="cal-pastel-card card-jan">
-            <div class="pastel-title-jan">1月</div>
-            <ul class="cal-dot-items">
-              <li>
-                <a class="cal-dot-link" href="https://tenipuri.jp/news/news/20229.html" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/9〜</span>
-                  <span>テニプリスト「書初め大会」青学vs六角</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://tenipuri.jp/news/goods/20254.html" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/9〜2/12</span>
-                  <span>テニプリスト 青学・六角CD＆青酢グッズ</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://tenipuri.jp/news/goods/20070.html" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/9〜</span>
-                  <span>テニプリスト通販 慈郎未年グッズ</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://www.animatecafe.jp/event/ac000821" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/14〜2/17</span>
-                  <span>アニメイトカフェ25周年</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://tenipuri.jp/news/news/20287.html" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/15〜2/14</span>
-                  <span>イオン×新テニ コラボ第1弾</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://tenipuri.jp/news/goods/20248.html" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/15</span>
-                  <span>FILA コラボスニーカー発売</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://www.tennimu.com/4th_2027rikkai_2/" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/17〜3/22</span>
-                  <span>テニミュ4th 青学vs立海 後編</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://event.bandainamco-am.co.jp/namja/tenipurimaturi/" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/19〜2/15</span>
-                  <span>ナンジャ 青学祭り</span>
-                </a>
-              </li>
-              <li>
-                <a class="cal-dot-link" href="https://tenipuri.jp/news/news/20091.html" target="_blank" rel="noopener noreferrer">
-                  <span class="cal-date-chip">1/30〜2/14</span>
-                  <span>POP UP STORE ～Pastel Spring～</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
+        <div class="cal-2027-grid" style="grid-template-columns: repeat(2, 1fr);">
           <!-- 2月 -->
           <div class="cal-pastel-card card-feb">
             <div class="pastel-title-feb">2月</div>
@@ -2897,30 +2817,6 @@
     <div class="school-stripe-line" style="height: 3px; opacity: 0.85;"></div>
   </div>
 
-  <!-- 今日の推し活サマリー（ベントー風4タイル） -->
-  <div class="bento-summary-grid reveal-on-scroll" id="bento-summary-grid" aria-label="今日の推し活サマリー">
-    <div class="bento-tile accent-tile">
-      <div class="bento-tile-label"><i class="fa-solid fa-bolt"></i> 直近の注目</div>
-      <div class="bento-tile-value" id="bento-next-event">12/29〜 新テニミュ</div>
-      <div class="bento-tile-sub" id="bento-next-sub">千秋楽アーカイブ配信</div>
-    </div>
-    <div class="bento-tile">
-      <div class="bento-tile-label"><i class="fa-solid fa-cake-candles"></i> 次の誕生日</div>
-      <div class="bento-tile-value" id="bento-next-bday">-</div>
-      <div class="bento-tile-sub" id="bento-bday-sub">近日のお祝い予定</div>
-    </div>
-    <div class="bento-tile clickable" id="bento-saved-tile" role="button" tabindex="0" title="保存済みニュースを表示">
-      <div class="bento-tile-label"><i class="fa-solid fa-bookmark"></i> 保存済み</div>
-      <div class="bento-tile-value" id="bento-saved-count">0件</div>
-      <div class="bento-tile-sub">タップで一覧を表示</div>
-    </div>
-    <div class="bento-tile clickable" id="bento-cal-tile" role="button" tabindex="0" title="カレンダーを見る">
-      <div class="bento-tile-label"><i class="fa-solid fa-calendar-check"></i> 確定予定</div>
-      <div class="bento-tile-value" id="bento-cal-count">-件</div>
-      <div class="bento-tile-sub">日付確定のみ掲載</div>
-    </div>
-  </div>
-
   <!-- 09. ドック風メニュー（Dock Magnification ＆ 16. FLIPアニメーション対応カテゴリフィルター） -->
   <div class="news-dock-bar" id="news-dock-bar" role="tablist" aria-label="ニュースカテゴリフィルター">
     <button class="dock-item-btn active" data-cat="all" role="tab" aria-selected="true">🎾 すべて</button>
@@ -2931,14 +2827,27 @@
     <button class="dock-item-btn" data-cat="saved" role="tab" aria-selected="false">⭐ 保存済み (<span id="dock-saved-count">0</span>)</button>
   </div>
 
-  <!-- キーワード検索＆推し校フィルター -->
-  <div class="news-filter-panel" aria-label="キーワード検索と学校絞り込み">
+  <!-- キーワード検索・並び替え・開催中トグル・推し校フィルター -->
+  <div class="news-filter-panel" aria-label="キーワード検索と絞り込み">
     <div class="news-search-row">
       <i class="fa-solid fa-magnifying-glass news-search-icon"></i>
-      <input type="search" id="news-search-input" class="news-search-input" placeholder="キャラ名・メーカー名・イベント名で検索（例：跡部、イオン、FILA）" autocomplete="off" />
+      <input type="search" id="news-search-input" class="news-search-input" placeholder="キャラ名・メーカー名・イベント名で検索（例：跡部、イオン、FILA、グラッテ）" autocomplete="off" />
       <button type="button" id="news-search-clear" class="news-search-clear" title="検索をクリア" aria-label="検索をクリア">
         <i class="fa-solid fa-xmark"></i>
       </button>
+    </div>
+    <div class="news-controls-bar">
+      <button type="button" id="live-only-toggle" class="live-only-toggle" aria-pressed="false">
+        <i class="fa-solid fa-bolt"></i> 開催中・発売中のみ
+      </button>
+      <div class="news-sort-wrap">
+        <label for="news-sort-select" class="news-sort-label"><i class="fa-solid fa-arrow-down-wide-short"></i> 並び替え</label>
+        <select id="news-sort-select" class="news-sort-select">
+          <option value="featured">おすすめ順</option>
+          <option value="newest">発表が新しい順</option>
+          <option value="soonest">日付が近い順</option>
+        </select>
+      </div>
     </div>
     <div class="school-filter-wrap" id="school-filter-bar" role="group" aria-label="推し校フィルター">
       <span class="school-filter-label"><i class="fa-solid fa-school"></i> 推し校：</span>
@@ -3074,7 +2983,7 @@ const characterBirthdays = [
 const categoryIcons = { anime:'📺', stage:'🎭', goods:'🛍️', event:'🏢' };
 const categoryLabels = { anime:'アニメ', stage:'テニミュ', goods:'グッズ・コラボ', event:'イベント・ライブ' };
 
-const STORAGE_KEY = 'tenipuri_news_v49_dec28_verified';
+const STORAGE_KEY = 'tenipuri_news_v50_jan01_verified';
 const BOOKMARK_KEY = 'tenipuri_bookmarks_v1';
 
 // ===== ニュース日付判定（当日より3日以上前の過去ニュースは自動削除・除外） =====
@@ -3107,99 +3016,159 @@ function isNewsActive(dateStr) {
   return diffDays < 3;
 }
 
-// ===== 最新ニュース＆今後の予定（12/28基準・全件HTTP 200実測検証済み個別詳細URLのみ） =====
+// ===== 最新ニュース＆今後の予定（2027/1/1基準・全件HTTP 200実測検証済み個別詳細URLのみ） =====
 const defaultNews = [
   {
+    id: 'news-2026-1229-rajipuri-jan',
+    announced: '2026-12-29',
+    date: '1/3〜 放送',
+    category: 'anime',
+    media: 'ラジプリ',
+    icon: '📻',
+    title: 'FEEL MEE：『オン・ザ・レイディオ』2027年1月度 OP&EDテーマ＆菊丸英二特集！',
+    description: '12/29発表！3日・10日は青酢＆跡部・忍足、17・24・31日は菊丸英二＆ラルフの「バレンタイン・キッス」を放送！',
+    schoolIds: ['seigaku', 'hyotei', 'u17'],
+    characters: ['菊丸英二', '跡部景吾', '忍足侑士', 'ラルフ・ラインハート'],
+    sourceUrl: 'https://tenipuri.jp/news/news/20431.html'
+  },
+  {
+    id: 'news-2026-1228-tower-fukuoka',
+    announced: '2026-12-28',
+    date: '1/16〜1/31',
+    category: 'event',
+    media: 'タワレコ福岡',
+    icon: '🎵',
+    title: 'タワレコ福岡パルコ店：『Pickup Visual Lounge』第3弾 開催決定！',
+    description: '12/28発表！第3弾は千石清純・向日岳人・丸井ブン太・忍足謙也の4名をピックアップし、1/16(土)〜1/31(日)開催！',
+    schoolIds: ['yamabuki', 'hyotei', 'rikkai', 'shitenhoji'],
+    characters: ['千石清純', '向日岳人', '丸井ブン太', '忍足謙也'],
+    sourceUrl: 'https://tenipuri.jp/news/news/20440.html'
+  },
+  {
+    id: 'news-2026-1228-animate-25th-gratte',
+    announced: '2026-12-28',
+    date: '1/14〜2/17',
+    category: 'event',
+    media: 'アニメイト',
+    icon: '☕',
+    title: 'アニメイト：25周年記念2016年イラスト復刻グッズ＆全国グラッテ詳細公開！',
+    description: '12/28発表！1/14〜2/17に全21種のグラッテ・アイシングクッキー＆DECOTTO/通販限定2016復刻缶バッジ・アクスタ発売！',
+    schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'higa', 'fudomine', 'rudolph', 'u17'],
+    characters: ['越前リョーマ', '不二周助', '跡部景吾', '幸村精市', '白石蔵ノ介', '木手永四郎'],
+    sourceUrl: 'https://tenipuri.jp/news/news/20419.html'
+  },
+  {
+    id: 'news-2026-1228-furyu-chopinui',
+    announced: '2026-12-28',
+    date: '2027年4月〜予定',
+    category: 'goods',
+    media: 'フリュー',
+    icon: '🧸',
+    title: 'フリュープライズ：「ちょぴぬいぷち」第8〜10弾（氷帝・立海・他）登場決定！',
+    description: '12/28発表！4月は向日・慈郎・樺地・日吉、5月は真田・柳・柳生・ジャッカル、6月は橘・千石・亜久津・千歳が順次登場！',
+    schoolIds: ['hyotei', 'rikkai', 'fudomine', 'yamabuki', 'shitenhoji'],
+    characters: ['向日岳人', '芥川慈郎', '真田弦一郎', '柳蓮二', '橘桔平', '千石清純', '千歳千里'],
+    sourceUrl: 'https://tenipuri.jp/news/news/20411.html'
+  },
+  {
     id: 'news-2026-1224-aeon-collab',
+    announced: '2026-12-24',
     date: '1/15〜3/14',
     category: 'event',
     media: 'イオンコラボ',
     icon: '🛍️',
     title: 'イオン×新テニスの王子様：バレンタイン＆ホワイトデー連動コラボ詳細解禁！',
-    description: '12/24発表！第1弾（1/15〜2/14・館内放送：手塚国光）と第2弾（2/15〜3/14・館内放送：跡部景吾）で限定グッズ・店頭くじ・フォトパネルを展開！',
+    description: '第1弾（1/15〜2/14・館内放送：手塚国光）と第2弾（2/15〜3/14・館内放送：跡部景吾）で限定グッズ・店頭くじ・フォトパネルを展開！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'higa'],
     characters: ['越前リョーマ', '手塚国光', '不二周助', '跡部景吾', '白石蔵ノ介', '木手永四郎'],
     sourceUrl: 'https://tenipuri.jp/news/news/20287.html'
   },
   {
     id: 'news-2026-1224-tenipuristo-jan',
+    announced: '2026-12-24',
     date: '1/9〜 発売',
     category: 'goods',
     media: 'テニプリスト',
     icon: '🖌️',
     title: 'テニプリスト：2027年1月の新規描き下ろし「書初め大会」（青学vs六角）詳細発表！',
-    description: '12/24発表！1/9(土)より青学＆六角メンバー全14種のアクスタ等の新商品が登場！2,200円毎の購入特典「プロフィールカード」も配布！',
+    description: '1/9(土)より青学＆六角メンバー全14種のアクスタ等の新商品が登場！2,200円毎の購入特典「プロフィールカード」も配布！',
     schoolIds: ['seigaku', 'rokkaku'],
     characters: ['越前リョーマ', '不二周助', '菊丸英二', '葵剣太郎', '佐伯虎次郎'],
     sourceUrl: 'https://tenipuri.jp/news/news/20229.html'
   },
   {
     id: 'news-2026-1224-feelmee-tenipuristo',
+    announced: '2026-12-24',
     date: '1/9〜2/12',
     category: 'goods',
     media: 'FEEL MEE',
     icon: '💿',
     title: 'FEEL MEE：テニプリスト2027年1月のCD（青学・六角）＆青酢オーロラボトル登場！',
-    description: '12/24発表！1/9(土)より新宿マルイ アネックス1階＆通販で青学・六角中心のCDラインナップに一新！バレキスグッズの追加販売も実施！',
+    description: '1/9(土)より新宿マルイ アネックス1階＆通販で青学・六角中心のCDラインナップに一新！バレキスグッズの追加販売も実施！',
     schoolIds: ['seigaku', 'rokkaku'],
     characters: ['大石秀一郎', '不二周助', '佐伯虎次郎', '越前リョーマ'],
     sourceUrl: 'https://tenipuri.jp/news/goods/20254.html'
   },
   {
     id: 'news-2026-1224-bushiroad-risingbeat',
+    announced: '2026-12-24',
     date: '1/9 予定',
     category: 'goods',
     media: 'ブシロード',
     icon: '🎮',
     title: 'ブシロードクリエイティブ：テニプリストにて『新テニ RisingBeat』新春新商品が登場！',
-    description: '12/24発表！「燃える紅白対抗戦」「春節に願いを込めて」「新春お笑い大作戦！」のジオラマアクスタや缶バッジが1/9発売予定！',
+    description: '「燃える紅白対抗戦」「春節に願いを込めて」「新春お笑い大作戦！」のジオラマアクスタや缶バッジが1/9発売予定！',
     schoolIds: ['seigaku', 'fudomine', 'hyotei', 'rikkai', 'higa', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '手塚国光', '忍足侑士', '幸村精市', '真田弦一郎', '徳川カズヤ'],
     sourceUrl: 'https://tenipuri.jp/news/goods/20269.html'
   },
   {
     id: 'news-2026-1223-fila-sneakers',
+    announced: '2026-12-23',
     date: '1/15 発売',
     category: 'goods',
     media: 'FILA',
     icon: '👟',
     title: '新テニスの王子様×FILA コラボスニーカー「Potent」（青学・氷帝・立海）1/15発売決定！',
-    description: '12/23発表！各11,000円＋税。リョーマ・跡部・幸村の描きおろし着用イラスト＆購入特典オリジナルアクリルスタンド付き！',
+    description: '各11,000円＋税。リョーマ・跡部・幸村の描きおろし着用イラスト＆購入特典オリジナルアクリルスタンド付き！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai'],
     characters: ['越前リョーマ', '跡部景吾', '幸村精市'],
     sourceUrl: 'https://tenipuri.jp/news/goods/20248.html'
   },
   {
     id: 'news-2026-1223-valentine-kiss',
+    announced: '2026-12-23',
     date: '2/3 発売',
     category: 'goods',
     media: 'FEEL MEE',
     icon: '💝',
     title: 'FEEL MEE：菊丸英二・ラルフ・ラインハート「バレンタイン・キッス」ジャケット＆特典解禁！',
-    description: '12/23解禁！2027年2/3(水)発売（各950円税込）。アニメイト購入特典として各ジャケット絵柄のポストカードをプレゼント！',
+    description: '2027年2/3(水)発売（各950円税込）。アニメイト購入特典として各ジャケット絵柄のポストカードをプレゼント！',
     schoolIds: ['seigaku', 'u17'],
     characters: ['菊丸英二', 'ラルフ・ラインハート'],
     sourceUrl: 'https://tenipuri.jp/news/news/20220.html'
   },
   {
     id: 'news-2026-1223-prince-of-idol',
+    announced: '2026-12-23',
     date: '3/20〜4/11',
     category: 'goods',
     media: 'ムービック',
     icon: '🎤',
     title: 'ムービック：アニメ『新テニスの王子様』フェア “THE PRINCE OF IDOL” 開催決定！',
-    description: '12/23発表！全国アニメイト＆通販で3/20(土)〜4/11(日)開催！新規描き下ろしアクスタ全11種＆特典チケット風カード配布！',
+    description: '全国アニメイト＆通販で3/20(土)〜4/11(日)開催！新規描き下ろしアクスタ全11種＆特典チケット風カード配布！',
     schoolIds: ['seigaku', 'fudomine', 'rudolph', 'yamabuki', 'rikkai', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '乾貞治', '橘桔平', '観月はじめ', '亜久津仁', '柳蓮二', '柳生比呂士', '千歳千里'],
     sourceUrl: 'https://tenipuri.jp/news/goods/20202.html'
   },
   {
     id: 'news-2026-1222-tower-abeno',
-    date: '12/25〜1/6 開催中',
+    announced: '2026-12-22',
+    date: '〜1/6 開催中',
     category: 'event',
     media: 'タワレコあべの',
     icon: '🎵',
-    title: 'タワレコあべのHoop店：『Pickup Visual Lounge』第2弾 グッズ詳細公開＆開催中！',
+    title: 'タワレコあべのHoop店：『Pickup Visual Lounge』第2弾 1/6まで開催中！',
     description: '手塚国光・跡部景吾・木手永四郎・徳川カズヤの4名をピックアップ！ピックアップセットやデフォルメグッズを展開中！',
     schoolIds: ['seigaku', 'hyotei', 'higa', 'u17'],
     characters: ['手塚国光', '跡部景吾', '木手永四郎', '徳川カズヤ'],
@@ -3207,19 +3176,21 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1222-bushiroad-tower-abeno',
-    date: '12/25〜1/6 開催中',
+    announced: '2026-12-22',
+    date: '〜1/6 開催中',
     category: 'goods',
     media: 'ブシロード',
     icon: '🛍️',
-    title: 'ブシロードクリエイティブ：タワレコあべのHoop店 催事にて新商品が登場！',
-    description: '12/22発表！12/25〜1/6開催の『Pickup Visual Lounge in TOWER RECORDS』あべのHoop店にて新作グッズを展開中！',
+    title: 'ブシロードクリエイティブ：タワレコあべのHoop店 催事にて新商品展開中！',
+    description: '1/6まで開催の『Pickup Visual Lounge in TOWER RECORDS』あべのHoop店にて新作グッズを展開中！',
     schoolIds: ['seigaku', 'hyotei', 'higa', 'u17'],
     characters: ['手塚国光', '跡部景吾', '木手永四郎', '徳川カズヤ'],
     sourceUrl: 'https://tenipuri.jp/news/goods/20193.html'
   },
   {
     id: 'news-2026-1214-tenipuristo-jiro',
-    date: '12/26〜 発売中',
+    announced: '2026-12-14',
+    date: '発売中（通販1/9〜）',
     category: 'goods',
     media: 'テニプリスト',
     icon: '🐑',
@@ -3231,18 +3202,20 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1229-shintennimu-archive',
-    date: '12/29〜 配信',
+    announced: '2026-12-15',
+    date: '12/29〜 配信中',
     category: 'stage',
     media: '新テニミュ',
     icon: '🎬',
-    title: '新テニミュ『The Final Stage』12/29よりキャストコメンタリー付き千秋楽アーカイブ配信！',
-    description: '今牧輝琉・小野健斗・當間ローズ・井澤勇貴が出演するコメンタリー付き千秋楽アーカイブ配信が12/29より配信開始！',
+    title: '新テニミュ『The Final Stage』キャストコメンタリー付き千秋楽アーカイブ配信中！',
+    description: '今牧輝琉・小野健斗・當間ローズ・井澤勇貴が出演するコメンタリー付き千秋楽アーカイブ配信が好評配信中！',
     schoolIds: ['seigaku', 'u17'],
     characters: ['越前リョーマ', '徳川カズヤ', '平等院鳳凰'],
     sourceUrl: 'https://www.tennimu.com/tennimu2_2026/'
   },
   {
     id: 'news-2026-1224-kuji',
+    announced: '2026-12-10',
     date: '12/24〜 発売中',
     category: 'goods',
     media: '一番くじ',
@@ -3255,7 +3228,8 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1212-tenipuristo-xmas',
-    date: '12/12〜1/8 開催中',
+    announced: '2026-12-12',
+    date: '〜1/8 開催中',
     category: 'goods',
     media: 'テニプリスト',
     icon: '🎄',
@@ -3267,11 +3241,12 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1222-namja-fudomine',
-    date: '12/22〜1/18 開催中',
+    announced: '2026-12-10',
+    date: '〜1/18 開催中',
     category: 'event',
     media: 'ナンジャタウン',
     icon: '⚡',
-    title: 'ナンジャタウン：第8弾「不動峰祭り」12/22〜1/18開催中！（1/19〜は第9弾「青学祭り」）',
+    title: 'ナンジャタウン：第8弾「不動峰祭り」1/18まで開催中！（1/19〜は第9弾「青学祭り」）',
     description: '池袋ナンジャタウンにて第8弾「不動峰祭り」が開催中！続く1/19〜2/15は第9弾「青学祭り」を開催予定！',
     schoolIds: ['fudomine', 'seigaku'],
     characters: ['橘桔平', '神尾アキラ', '越前リョーマ'],
@@ -3279,6 +3254,7 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1204-animatecafe-25th',
+    announced: '2026-12-04',
     date: '1/14〜2/17',
     category: 'event',
     media: 'アニメイトカフェ',
@@ -3291,6 +3267,7 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1206-tennimu-4th-rikkai',
+    announced: '2026-12-06',
     date: '1/17〜3/22',
     category: 'stage',
     media: 'テニミュ4th',
@@ -3303,18 +3280,20 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1216-pastel-spring',
+    announced: '2026-12-16',
     date: '1/30〜2/14',
     category: 'event',
     media: 'BNFW',
     icon: '🌸',
     title: 'バンダイナムコフィルムワークス：POP UP STORE ～Pastel Spring～ 開催決定！',
-    description: '12/16発表！2027年1/30(土)〜2/14(日)、SHIBUYA109渋谷店 8階にて春らしいパステルカラーのポップアップストアを開催！',
+    description: '2027年1/30(土)〜2/14(日)、SHIBUYA109渋谷店 8階にて春らしいパステルカラーのポップアップストアを開催！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji'],
     characters: ['越前リョーマ', '跡部景吾', '幸村精市', '白石蔵ノ介'],
     sourceUrl: 'https://tenipuri.jp/news/news/20091.html'
   },
   {
     id: 'news-2027-0326-anime-bdbox',
+    announced: '2026-12-01',
     date: '3/26 発売',
     category: 'anime',
     media: 'アニメ公式',
@@ -3327,18 +3306,20 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1217-showa-shisen',
+    announced: '2026-12-17',
     date: '2027年3月予定',
     category: 'goods',
     media: 'ショウワノート',
     icon: '✨',
     title: 'ショウワノート：新規描きおろし『視線』アクリルスタンド・箔押し缶バッジ（8種）登場！',
-    description: '12/17発表！JF2027で話題の『視線』テーマ新規描きおろしイラストを使用したアイテムが一般発売決定！',
+    description: 'JF2027で話題の『視線』テーマ新規描きおろしイラストを使用したアイテムが一般発売決定！',
     schoolIds: ['seigaku', 'hyotei', 'rikkai', 'shitenhoji', 'u17'],
     characters: ['越前リョーマ', '手塚国光', '跡部景吾', '幸村精市'],
     sourceUrl: 'https://tenipuri.jp/news/news/20151.html'
   },
   {
     id: 'news-2026-1211-showa-okigae',
+    announced: '2026-12-11',
     date: '2027年2月予定',
     category: 'goods',
     media: 'ショウワノート',
@@ -3351,18 +3332,20 @@ const defaultNews = [
   },
   {
     id: 'news-2026-1216-megahouse-rukappu',
+    announced: '2026-12-16',
     date: '2027年8月予定',
     category: 'goods',
     media: 'メガハウス',
     icon: '👑',
     title: 'メガハウス：「るかっぷ」跡部景吾 アーン？Ver. ＆ 忍足侑士 2027年8月下旬発売予定！',
-    description: '12/16発表！見上げる・見守るフィギュア「るかっぷ」シリーズに氷帝の2人が登場決定！',
+    description: '見上げる・見守るフィギュア「るかっぷ」シリーズに氷帝の2人が登場決定！',
     schoolIds: ['hyotei'],
     characters: ['跡部景吾', '忍足侑士'],
     sourceUrl: 'https://tenipuri.jp/news/goods/20086.html'
   },
   {
     id: 'news-2026-1207-takeup-irie',
+    announced: '2026-12-07',
     date: '続報待ち',
     category: 'goods',
     media: 'TAKE-UP',
@@ -3440,6 +3423,8 @@ function renderBirthdays() {
 let activeNewsCategory = 'all';
 let activeSchoolFilter = 'all';
 let newsSearchQuery = '';
+let liveOnlyFilter = false;
+let newsSortMode = 'featured';
 let savedBookmarks = new Set();
 
 function loadBookmarks() {
@@ -3463,8 +3448,6 @@ function updateSavedCounters() {
   const count = savedBookmarks.size;
   const dockSpan = document.getElementById('dock-saved-count');
   if (dockSpan) dockSpan.textContent = String(count);
-  const bentoSaved = document.getElementById('bento-saved-count');
-  if (bentoSaved) bentoSaved.textContent = `${count}件`;
 }
 
 function toggleBookmark(newsId) {
@@ -3480,52 +3463,48 @@ function toggleBookmark(newsId) {
   renderNewsList(true);
 }
 
-function renderBentoSummary() {
-  updateSavedCounters();
-
-  // 次の誕生日を計算
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  let nearest = null;
-  let nearestDiff = 999;
-
-  characterBirthdays.forEach(c => {
-    let target = new Date(now.getFullYear(), c.month - 1, c.day);
-    if (target < today) {
-      target = new Date(now.getFullYear() + 1, c.month - 1, c.day);
-    }
-    const diff = Math.round((target - today) / (1000 * 60 * 60 * 24));
-    if (diff < nearestDiff) {
-      nearestDiff = diff;
-      nearest = c;
-    }
-  });
-
-  const bdayVal = document.getElementById('bento-next-bday');
-  const bdaySub = document.getElementById('bento-bday-sub');
-  if (bdayVal && bdaySub && nearest) {
-    const s = getSchool(nearest.school);
-    bdayVal.textContent = nearestDiff === 0 ? `今日！${nearest.name}` : `${nearest.month}/${nearest.day} ${nearest.name}`;
-    bdaySub.textContent = nearestDiff === 0
-      ? `${s ? s.kanji : ''}・ハッピーバースデー！`
-      : `${s ? s.kanji : ''}（あと${nearestDiff}日）`;
+function getSortableEventTime(dateStr) {
+  if (!dateStr) return 99999999;
+  if (dateStr.includes('開催中') || dateStr.includes('発売中') || dateStr.includes('配信中')) return 0;
+  const m1 = dateStr.match(/(\d{1,2})\/(\d{1,2})/);
+  if (m1) {
+    const mm = parseInt(m1[1], 10);
+    const dd = parseInt(m1[2], 10);
+    const yy = mm >= 10 ? 2026 : 2027;
+    return yy * 10000 + mm * 100 + dd;
   }
+  const m2 = dateStr.match(/(202\d)年(\d{1,2})月/);
+  if (m2) return parseInt(m2[1], 10) * 10000 + parseInt(m2[2], 10) * 100 + 50;
+  return 99999999;
+}
 
-  // 確定予定件数
-  const calCount = document.getElementById('bento-cal-count');
-  if (calCount && typeof officialCalendarItems !== 'undefined') {
-    calCount.textContent = `${officialCalendarItems.length}件`;
-  }
+function getSortableAnnouncedTime(item) {
+  if (!item.announced) return 0;
+  return parseInt(item.announced.replace(/-/g, ''), 10) || 0;
+}
+
+function isLiveItem(dateStr) {
+  if (!dateStr) return false;
+  return dateStr.includes('本日') || dateStr.includes('開催中') || dateStr.includes('発売中') || dateStr.includes('配信中');
 }
 
 function resetNewsFilters() {
   activeNewsCategory = 'all';
   activeSchoolFilter = 'all';
   newsSearchQuery = '';
+  liveOnlyFilter = false;
+  newsSortMode = 'featured';
   const searchInput = document.getElementById('news-search-input');
   const clearBtn = document.getElementById('news-search-clear');
+  const liveBtn = document.getElementById('live-only-toggle');
+  const sortSel = document.getElementById('news-sort-select');
   if (searchInput) searchInput.value = '';
   if (clearBtn) clearBtn.classList.remove('is-visible');
+  if (liveBtn) {
+    liveBtn.classList.remove('active');
+    liveBtn.setAttribute('aria-pressed', 'false');
+  }
+  if (sortSel) sortSel.value = 'featured';
   document.querySelectorAll('#news-dock-bar .dock-item-btn').forEach(b => {
     const isAll = b.dataset.cat === 'all';
     b.classList.toggle('active', isAll);
@@ -3537,7 +3516,7 @@ function resetNewsFilters() {
   renderNewsList(true);
 }
 
-// ===== RENDER NEWS LIST (ドック・検索・推し校・保存済み ＆ FLIPアニメーション対応) =====
+// ===== RENDER NEWS LIST (ドック・検索・推し校・保存済み・開催中トグル・ソート ＆ FLIPアニメーション対応) =====
 function renderNewsList(useFlip = false) {
   const list = document.getElementById('news-list');
   const countLabel = document.getElementById('news-count-label');
@@ -3554,7 +3533,7 @@ function renderNewsList(useFlip = false) {
   const allActiveItems = newsList.filter(item => isNewsActive(item.date) && Boolean(item.sourceUrl && item.sourceUrl.trim()));
   const q = newsSearchQuery.trim().toLowerCase();
 
-  const activeItems = allActiveItems.filter(item => {
+  let activeItems = allActiveItems.filter(item => {
     if (activeNewsCategory === 'saved') {
       if (!savedBookmarks.has(item.id)) return false;
     } else if (activeNewsCategory !== 'all' && item.category !== activeNewsCategory) {
@@ -3565,6 +3544,8 @@ function renderNewsList(useFlip = false) {
       const sIds = Array.isArray(item.schoolIds) ? item.schoolIds : [];
       if (!sIds.includes(activeSchoolFilter)) return false;
     }
+
+    if (liveOnlyFilter && !isLiveItem(item.date)) return false;
 
     if (q) {
       const haystack = [
@@ -3579,6 +3560,13 @@ function renderNewsList(useFlip = false) {
 
     return true;
   });
+
+  // 実際の並び替え処理
+  if (newsSortMode === 'newest') {
+    activeItems = [...activeItems].sort((a, b) => getSortableAnnouncedTime(b) - getSortableAnnouncedTime(a));
+  } else if (newsSortMode === 'soonest') {
+    activeItems = [...activeItems].sort((a, b) => getSortableEventTime(a.date) - getSortableEventTime(b.date));
+  }
 
   const catName = activeNewsCategory === 'saved'
     ? '保存済み'
@@ -3751,26 +3739,27 @@ async function fetchOfficialNews() {
   renderCalendar(); // ニュースの更新に合わせてカレンダーも自動即時反映！
 }
 
-// ===== テニプリ 推し活カレンダー データベース（12/28基準・日付完全確定＆HTTP 200実測済み個別詳細URLのみ） =====
+// ===== テニプリ 推し活カレンダー データベース（2027/1/1基準・日付完全確定＆HTTP 200実測済み個別詳細URLのみ） =====
 const officialCalendarItems = [
-  // 12月（今月・継続中〜月末）
-  { month: 12, date: '12/12〜1/8', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：クリスマスグッズ＆氷帝CD購入特典（金環蝕）', sub: '新宿マルイ・通販', url: 'https://tenipuri.jp/news/news/19794.html' },
-  { month: 12, date: '12/22〜1/18', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭り', sub: '池袋', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
-  { month: 12, date: '12/24〜', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』発売中', sub: '全国順次', url: 'https://1kuji.com/products/tenipuri4' },
-  { month: 12, date: '12/25〜1/6', pill: 'event', pillText: 'イベント', title: 'タワレコあべのHoop店：『Pickup Visual Lounge』第2弾開催中', sub: '大阪', url: 'https://tenipuri.jp/news/goods/20175.html' },
-  { month: 12, date: '12/26〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト店頭：芥川慈郎「Mr.Mayの夢物語」未年グッズ発売中', sub: '新宿マルイ', url: 'https://tenipuri.jp/news/goods/20070.html' },
-  { month: 12, date: '12/29〜', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』コメンタリー付き千秋楽アーカイブ配信', sub: '配信開始', url: 'https://www.tennimu.com/tennimu2_2026/' },
-
-  // 2027年 1月〜3月（日付完全確定のみ）
+  // 2027年1月（今月・継続中含む）
+  { month: 1, date: '〜1/6', pill: 'event', pillText: 'イベント', title: 'タワレコあべのHoop店：『Pickup Visual Lounge』第2弾開催中', sub: '大阪', url: 'https://tenipuri.jp/news/goods/20175.html' },
+  { month: 1, date: '〜1/8', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：クリスマスグッズ＆氷帝CD購入特典（金環蝕）', sub: '新宿マルイ・通販', url: 'https://tenipuri.jp/news/news/19794.html' },
+  { month: 1, date: '〜1/18', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第8弾 不動峰祭り', sub: '池袋', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
+  { month: 1, date: '発売中', pill: 'goods', pillText: 'グッズ', title: 'BANDAI SPIRITS：『一番くじ 新テニスの王子様 -オレは上に行くよ-』', sub: '全国順次', url: 'https://1kuji.com/products/tenipuri4' },
+  { month: 1, date: '配信中', pill: 'stage', pillText: 'テニミュ', title: '新テニミュ『The Final Stage』コメンタリー付き千秋楽アーカイブ配信', sub: '12/29〜', url: 'https://www.tennimu.com/tennimu2_2026/' },
+  { month: 1, date: '1/3〜', pill: 'broadcast', pillText: 'ラジオ', title: 'ラジプリ 2027年1月度 OP&EDテーマ＆菊丸英二特集', sub: '毎週日曜23時', url: 'https://tenipuri.jp/news/news/20431.html' },
   { month: 1, date: '1/9〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト：「書初め大会」（青学vs六角）新商品発売', sub: '新宿マルイ・通販', url: 'https://tenipuri.jp/news/news/20229.html' },
   { month: 1, date: '1/9〜2/12', pill: 'music', pillText: '音楽', title: 'FEEL MEE：テニプリスト 青学・六角CD＆青酢オーロラボトル', sub: '新宿マルイ・通販', url: 'https://tenipuri.jp/news/goods/20254.html' },
-  { month: 1, date: '1/9〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト通販：芥川慈郎「Mr.Mayの夢物語」未年グッズ販売開始', sub: '通販', url: 'https://tenipuri.jp/news/goods/20070.html' },
-  { month: 1, date: '1/14〜2/17', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェ：25周年コラボ第1弾「ギンガムチェックの王子様」', sub: 'DECOTTO', url: 'https://www.animatecafe.jp/event/ac000821' },
+  { month: 1, date: '1/9〜', pill: 'goods', pillText: 'グッズ', title: 'テニプリスト通販：芥川慈郎「Mr.Mayの夢物語」未年グッズ販売開始', sub: '店頭発売中', url: 'https://tenipuri.jp/news/goods/20070.html' },
+  { month: 1, date: '1/14〜2/17', pill: 'collab', pillText: 'コラボ', title: 'アニメイトカフェ＆グラッテ：25周年コラボ「ギンガムチェックの王子様」', sub: '2016復刻も', url: 'https://tenipuri.jp/news/news/20419.html' },
   { month: 1, date: '1/15〜2/14', pill: 'collab', pillText: 'コラボ', title: 'イオン×新テニスの王子様 コラボ第1弾（手塚国光 館内放送）', sub: '全国イオン', url: 'https://tenipuri.jp/news/news/20287.html' },
   { month: 1, date: '1/15', pill: 'goods', pillText: 'グッズ', title: '新テニスの王子様×FILA コラボスニーカー「Potent」発売', sub: '青学・氷帝・立海', url: 'https://tenipuri.jp/news/goods/20248.html' },
+  { month: 1, date: '1/16〜1/31', pill: 'event', pillText: 'イベント', title: 'タワレコ福岡パルコ店：『Pickup Visual Lounge』第3弾開催', sub: '福岡', url: 'https://tenipuri.jp/news/news/20440.html' },
   { month: 1, date: '1/17〜3/22', pill: 'stage', pillText: 'テニミュ', title: 'テニミュ4th『全国大会 青学vs立海 後編』公演', sub: '東京初日', url: 'https://www.tennimu.com/4th_2027rikkai_2/' },
   { month: 1, date: '1/19〜2/15', pill: 'event', pillText: 'イベント', title: 'ナンジャタウン：『新テニスの王子様祭り』第9弾 青学祭りコラボ', sub: '池袋', url: 'https://event.bandainamco-am.co.jp/namja/tenipurimaturi/' },
   { month: 1, date: '1/30〜2/14', pill: 'event', pillText: 'イベント', title: 'POP UP STORE ～Pastel Spring～ 開催', sub: 'SHIBUYA109', url: 'https://tenipuri.jp/news/news/20091.html' },
+
+  // 2027年 2月〜3月（日付完全確定のみ）
   { month: 2, date: '2/3', pill: 'music', pillText: '音楽', title: 'FEEL MEE：「バレンタイン・キッス」菊丸英二＆ラルフ・ラインハート発売', sub: '各950円', url: 'https://tenipuri.jp/news/news/20220.html' },
   { month: 2, date: '2/5〜2/7', pill: 'event', pillText: 'イベント', title: 'イオンコラボ第1弾 ワークショップ＆フォトブースイベント', sub: '関東・関西', url: 'https://tenipuri.jp/news/news/20287.html' },
   { month: 2, date: '2/15〜3/14', pill: 'collab', pillText: 'コラボ', title: 'イオン×新テニスの王子様 コラボ第2弾（跡部景吾 館内放送）', sub: '全国イオン', url: 'https://tenipuri.jp/news/news/20287.html' },
@@ -3829,15 +3818,15 @@ function buildCalendarMergedData() {
   return merged.filter(item => isNewsActive(item.date) && Boolean(item.url && item.url.trim()));
 }
 
-// カレンダー描画
+// カレンダー描画（1月：今月）
 function renderCalendar() {
   const allEvents = buildCalendarMergedData();
-  const decEl = document.getElementById('cal-list-dec');
-  if (!decEl) return;
+  const janEl = document.getElementById('cal-list-jan');
+  if (!janEl) return;
 
-  const list = allEvents.filter(e => e.month === 12);
+  const list = allEvents.filter(e => e.month === 1);
   if (list.length === 0) {
-    decEl.innerHTML = `
+    janEl.innerHTML = `
       <div style="padding: 24px 16px; text-align: center; color: #64748b; font-size: 0.88rem;">
         <i class="fa-solid fa-calendar-check" style="margin-right: 6px; color: #275842;"></i>
         今月の確定済みスケジュールは今後随時追加されます。
@@ -3846,7 +3835,7 @@ function renderCalendar() {
     return;
   }
 
-  decEl.innerHTML = list.map(item => `
+  janEl.innerHTML = list.map(item => `
     <a class="cal-row" href="${item.url}" target="_blank" rel="noopener noreferrer" title="${item.title}（公式ページへ移動）">
       <div class="cal-row-left">
         <span class="cal-date-text">${item.date}</span>
@@ -3924,9 +3913,9 @@ function initCalendarTabs() {
     });
   });
 
-  // 初期表示: スマホ環境(<=820px)ではスクロール不要で1画面に収まるよう当月(12月)を選択
+  // 初期表示: スマホ環境(<=820px)ではスクロール不要で1画面に収まるよう当月(1月)を選択
   if (window.innerWidth <= 820) {
-    switchCalendarMonth('dec');
+    switchCalendarMonth('jan');
   } else {
     switchCalendarMonth('all');
   }
@@ -4636,12 +4625,12 @@ function initSplitFlapBoard() {
   if (!container) return;
 
   const messages = [
-    '12/29 新テニミュ配信開始',
     '1/9 テニプリスト書初め',
+    '1/14 グラッテ＆カフェ開催',
     '1/15 イオンコラボ開幕',
     '1/15 FILAスニーカー発売',
-    '2/3 バレキスCD発売',
-    '3/20 アイドルフェア開幕'
+    '1/16 タワレコ福岡開幕',
+    '1/17 テニミュ4th開幕'
   ];
   let idx = 0;
 
@@ -4762,7 +4751,7 @@ function initVelocitySkew() {
   }, { passive: true });
 }
 
-// ===== 検索・推し校フィルター・ベントーサマリー初期化 =====
+// ===== 検索・並び替え・開催中トグル・推し校フィルター初期化 =====
 function initModernFilters() {
   const searchInput = document.getElementById('news-search-input');
   const clearBtn = document.getElementById('news-search-clear');
@@ -4783,6 +4772,24 @@ function initModernFilters() {
     });
   }
 
+  const liveBtn = document.getElementById('live-only-toggle');
+  if (liveBtn) {
+    liveBtn.addEventListener('click', () => {
+      liveOnlyFilter = !liveOnlyFilter;
+      liveBtn.classList.toggle('active', liveOnlyFilter);
+      liveBtn.setAttribute('aria-pressed', String(liveOnlyFilter));
+      renderNewsList(true);
+    });
+  }
+
+  const sortSel = document.getElementById('news-sort-select');
+  if (sortSel) {
+    sortSel.addEventListener('change', () => {
+      newsSortMode = sortSel.value || 'featured';
+      renderNewsList(true);
+    });
+  }
+
   const schoolChips = document.querySelectorAll('#school-filter-bar .school-chip');
   schoolChips.forEach(chip => {
     chip.addEventListener('click', () => {
@@ -4792,51 +4799,14 @@ function initModernFilters() {
       renderNewsList(true);
     });
   });
-
-  const savedTile = document.getElementById('bento-saved-tile');
-  if (savedTile) {
-    const openSaved = () => {
-      activeNewsCategory = 'saved';
-      document.querySelectorAll('#news-dock-bar .dock-item-btn').forEach(b => {
-        const isSaved = b.dataset.cat === 'saved';
-        b.classList.toggle('active', isSaved);
-        b.setAttribute('aria-selected', String(isSaved));
-      });
-      renderNewsList(true);
-      const anchor = document.getElementById('news-dock-bar');
-      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    savedTile.addEventListener('click', openSaved);
-    savedTile.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openSaved();
-      }
-    });
-  }
-
-  const calTile = document.getElementById('bento-cal-tile');
-  if (calTile) {
-    const goCal = () => {
-      const cal = document.getElementById('calendar-section');
-      if (cal) cal.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    calTile.addEventListener('click', goCal);
-    calTile.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        goCal();
-      }
-    });
-  }
 }
 
 // ===== INIT =====
 function init() {
   savedBookmarks = loadBookmarks();
+  updateSavedCounters();
   newsList = loadNews();
   renderBirthdays();
-  renderBentoSummary();
   renderNewsList(false);
   renderCalendar();
   initCalendarTabs();
